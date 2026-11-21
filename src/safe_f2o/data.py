@@ -5,9 +5,10 @@ import numpy as np
 from .replay_buffer import ReplayBuffer
 
 
-def make_env(dataset_name):
-    """The gymnasium env a Minari dataset was collected in (same version/kwargs)."""
-    return minari.load_dataset(dataset_name, download=True).recover_environment()
+def make_env(dataset_name, **env_kwargs):
+    """The gymnasium env a Minari dataset was collected in (same version/kwargs).
+    `env_kwargs` are passed to gym.make, e.g. render_mode="rgb_array", width=480, height=480."""
+    return minari.load_dataset(dataset_name, download=True).recover_environment(**env_kwargs)
 
 
 def load_offline(dataset_name, device="cpu", extra_capacity=0):
