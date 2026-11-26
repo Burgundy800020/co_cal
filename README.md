@@ -23,4 +23,6 @@ cp -r runs/<name>/<timestamp> results/<experiment>     # promote a golden run
 python analysis/plot_training.py results/<experiment>
 # online fine-tuning (unlimited budget) from an offline run -> expert phase 1 / O2O baseline
 python drivers/train_online.py configs/online_td3_ant_medium.yaml [online.total_steps=...]
+# our method: same loop + budgeted expert via the Q switch (notes/switch_signal.md)
+python drivers/train_online.py configs/qswitch_ant_medium.yaml [switch.alpha=0.02 ...]
 ```

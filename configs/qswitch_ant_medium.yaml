@@ -1,0 +1,36 @@
+# Our method: O2O TD3 (same settings as online_td3_ant_medium) + budgeted expert via the Q switch.
+name: qswitch_ant_medium
+init_from: results/td3bc_ant_medium   # any run dir with config.yaml + model.pt (+ state_norm.npz)
+dataset: null                         # null -> checkpoint's dataset (also defines the env)
+seed: 0 
+device: cpu
+offline_data: true                    # use the offline dataset as replay data
+online_frac: 0.5                      # batch share from online data; null -> one uniform buffer (O2O baseline)
+load_optim: false                     # fresh Adam state for the new phase
+algo_overrides: {
+  lr: 1.0e-4,                           # override the LR from the checkpoint
+  alpha: 1.0
+}                    # e.g. {lr: 1.0e-4}; nets must match checkpoint
+online:
+  total_steps: 200_000
+  batch_size: 256
+  utd: 1
+  learning_starts: 0
+  random_steps: 0
+  critic_warmup: 5_000                # critic-only updates while it adapts to online data
+  expl_noise: 0.1
+  bc_weight_start: 0.5                # TD3+BC ...
+  bc_weight_end:  0.3                 # ... -> TD3
+  bc_anneal_steps: 200_000
+  eval_every: 20_000
+  eval_episodes: 20
+  save_every: 20_000
+  log_every: 1000
+expert_from: results/o2o_ant_medium/seed0  # frozen expert (phase-1 O2O run)
+switch:                                     # notes/switch_signal.md
+  alpha: 0.01                               # target alarm rate per decision point
+  window: 10_000                            # W: calibration window (decision points)
+  rescore_every: 1000                       # N: env steps between re-scoring the window
+  burn_in: 25                               # m: episode-start steps excluded (agent starts at rest)
+  takeover_steps: 10                        # k: expert steps per takeover (~alpha*k expert-step fraction)
+  min_calib: 2000                           # no alarms before the window holds this many points

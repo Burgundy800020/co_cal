@@ -4,6 +4,9 @@ Tracks online terminations (true `terminated`, not time-limit truncations), our 
 Hooks for later phases:
   - `reset_fn(env, rng) -> obs`: custom start-state distribution (e.g. expert handover states).
   - `on_episode_end(info_dict)`: per-episode callback.
+  - `switch` + `expert_fn`: budgeted expert intervention. `switch.decide(agent, norm_obs, t_in_episode)`
+    says whether the expert acts this step; `expert_fn(raw_obs) -> action` (no exploration noise).
+    Expert transitions go to the same buffer; terminations under expert control still count.
 The agent only needs `act(obs)`, `update(buffer, batch_size, update_actor)` and a `bc_weight` attr.
 """
 import time
@@ -52,7 +55,8 @@ def default_reset(env, rng):
 
 
 def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm = None, logger=None,
-               save_fn=None, seed=0, reset_fn=default_reset, on_episode_end=None):
+               save_fn=None, seed=0, reset_fn=default_reset, on_episode_end=None, switch=None,
+               expert_fn=None):
     """Online interaction + training. Buffer stores *normalised* observations.
 
     Logs (via `logger.log(**kw)`) rows with kind in {"episode", "train", "eval"}, each carrying
@@ -72,17 +76,25 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
         res, _ = evaluate(eval_env, agent.act, cfg.eval_episodes, seed=eval_seed, normalize=norm.as_tuple())
         log(kind="eval", step=step, n_terminations=n_term, **res)
         print(f"[{step:>8}] eval {res['mean_return']:8.1f} +- {res['std_return']:7.1f} | "
-              f"terminations {n_term} | bc_w {agent.bc_weight:.2f}", flush=True)
+              f"terminations {n_term} | bc_w {agent.bc_weight:.2f}"
+              + (f" | expert_frac {switch.stats()['expert_frac']:.3f} tau {switch.tau}" if switch else ""),
+              flush=True)
         return res
 
     agent.bc_weight = bc_sched(0)  # so the step-0 eval reports the scheduled weight, not the ckpt default
     do_eval(0, 0)
     obs = reset_fn(env, rng)
     ep_ret, ep_len, n_episodes, n_term = 0.0, 0, 0, 0
+    ep_expert, n_term_expert = 0, 0
+    alarms0 = 0  # switch.n_alarms at episode start -> takeovers this episode
     window, t0 = {}, time.time()  # update stats accumulated over the current log window
     for step in range(1, cfg.total_steps + 1):
         o = norm(obs)
-        if step <= cfg.random_steps:
+        use_expert = switch is not None and switch.decide(agent, o, ep_len)
+        if use_expert:
+            a = np.asarray(expert_fn(obs), dtype=np.float32)
+            ep_expert += 1
+        elif step <= cfg.random_steps:
             a = env.action_space.sample()
         else:
             a = agent.act(o) + rng.normal(0.0, cfg.expl_noise * max_action, size=act_dim)
@@ -98,11 +110,18 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
             n_term += int(term)
             ep = dict(kind="episode", step=step, n_terminations=n_term, episode=n_episodes,
                       ret=float(ep_ret), length=ep_len, terminated=bool(term))
+            if switch is not None:
+                n_term_expert += int(term and use_expert)
+                ep.update(expert_steps=ep_expert, takeovers=switch.n_alarms - alarms0,
+                          terminated_under_expert=bool(term and use_expert),
+                          n_terminations_expert=n_term_expert)
+                switch.reset_episode()
+                alarms0 = switch.n_alarms
             log(**ep)
             if on_episode_end is not None:
                 on_episode_end(ep)
             obs = reset_fn(env, rng)
-            ep_ret, ep_len = 0.0, 0
+            ep_ret, ep_len, ep_expert = 0.0, 0, 0
 
         if step > cfg.learning_starts:
             agent.bc_weight = bc_sched(step)
@@ -112,8 +131,9 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
                     window.setdefault(k, []).append(v)
         if step % cfg.log_every == 0 and window:
             # window means; actor stats average over the (delayed) actor updates only
+            sw = {"switch_" + k: v for k, v in switch.stats().items()} if switch is not None else {}
             log(kind="train", step=step, n_terminations=n_term, bc_weight=agent.bc_weight,
-                sps=cfg.log_every / (time.time() - t0), **{k: float(np.mean(v)) for k, v in window.items()})
+                sps=cfg.log_every / (time.time() - t0), **{k: float(np.mean(v)) for k, v in window.items()}, **sw)
             window, t0 = {}, time.time()
         if step % cfg.eval_every == 0:
             do_eval(step, n_term)
@@ -121,4 +141,7 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
             save_fn("latest")
     if save_fn is not None:
         save_fn("final")
-    return {"n_terminations": n_term, "n_episodes": n_episodes}
+    out = {"n_terminations": n_term, "n_episodes": n_episodes}
+    if switch is not None:
+        out.update(n_terminations_expert=n_term_expert, **{"switch_" + k: v for k, v in switch.stats().items()})
+    return out

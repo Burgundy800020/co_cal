@@ -1,6 +1,8 @@
 """Online RL fine-tuning (TD3+BC -> TD3, BC weight annealed) from an offline checkpoint, unlimited budget.
 
 Phase 1 of expert training; also the "standard offline-to-online TD3" baseline.
+With `expert_from` + `switch` in the config: budgeted expert intervention (Q switch,
+notes/switch_signal.md) -- the expert (a frozen run dir) acts when the learner's Q is in the low tail.
 Artefacts -> runs/<name>/<timestamp>/ in the same layout as offline runs (so the result is loadable
 by `checkpoint.load_agent` as the next phase's init).
 
@@ -18,6 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 from safe_f2o.checkpoint import load_agent, load_run_config
 from safe_f2o.config import load_config
 from safe_f2o.data import load_offline, make_env
+from safe_f2o.intervention import QSwitch, QSwitchConfig
 from safe_f2o.logging_utils import JsonlLogger, make_run_dir, save_config, write_json
 from safe_f2o.online import OnlineConfig, run_online
 from safe_f2o.replay_buffer import MixedBuffer, ReplayBuffer
@@ -66,9 +69,17 @@ def main():
     print("run dir:", run_dir, "| offline transitions:", 0 if offline_buf is None else offline_buf.size,
           "| online_frac:", online_frac)
 
+    switch, expert_fn = None, None
+    if cfg.get("expert_from"):
+        expert, expert_norm, _ = load_agent(cfg["expert_from"], env, cfg["device"], load_optim=False)
+        expert_fn = lambda obs: expert.act(expert_norm(obs))  # raw obs; expert uses its own normaliser
+        switch = QSwitch(QSwitchConfig.from_dict(cfg.get("switch")), env.observation_space.shape[0])
+        print("expert:", cfg["expert_from"], "| switch:", switch.cfg)
+
     log = JsonlLogger(os.path.join(run_dir, "train_log.jsonl"))
     out = run_online(agent, env, eval_env, buf, ocfg, norm=norm, logger=log, seed=cfg["seed"],
-                     save_fn=lambda tag: agent.save(os.path.join(run_dir, "model.pt")))
+                     save_fn=lambda tag: agent.save(os.path.join(run_dir, "model.pt")),
+                     switch=switch, expert_fn=expert_fn)
     log.close()
     write_json(os.path.join(run_dir, "done.json"), {"steps": ocfg.total_steps, **out})
     plot_online(run_dir, os.path.join(run_dir, "figures"))
