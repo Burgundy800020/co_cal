@@ -1,4 +1,4 @@
-# Failure-Efficient Online RL Fine-Tuning with Budgeted Expert Intervention
+# Termination-Efficient Online RL Fine-Tuning with Budgeted Expert Intervention
 CMU 10-703 project (package `safe_f2o`). Online failures/terminations are the costly part of online RL
 fine-tuning. We fine-tune an offline policy while a budgeted expert takes over when the policy looks
 unreliable (e.g. low Q), as in ThriftyDAgger; fine-tuning combines online TD3 with BC on expert steps.
