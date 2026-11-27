@@ -60,7 +60,8 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
     """Online interaction + training. Buffer stores *normalised* observations.
 
     Logs (via `logger.log(**kw)`) rows with kind in {"episode", "train", "eval"}, each carrying
-    `step` (env steps) and `n_terminations` (cumulative online terminations).
+    `step` (env steps) and `n_terminations` (cumulative online terminations); with a switch also
+    `n_interventions` (cumulative expert takeovers) and `n_expert_steps` (cumulative).
     `save_fn(tag)` is called periodically ("latest") and at the end ("final").
     """
     norm = norm or StateNorm()
@@ -72,19 +73,28 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
     log = logger.log if logger is not None else (lambda **kw: None)
     eval_seed = seed + 10_000
 
-    def do_eval(step, n_term):
+    ep_ret, ep_len, n_episodes, n_term = 0.0, 0, 0, 0
+
+    def counters():
+        """Cumulative cost counters carried by every log row."""
+        c = {"n_terminations": n_term}
+        if switch is not None:
+            c.update(n_interventions=switch.n_alarms, n_expert_steps=switch.n_expert_steps)
+        return c
+
+    def do_eval(step):
         res, _ = evaluate(eval_env, agent.act, cfg.eval_episodes, seed=eval_seed, normalize=norm.as_tuple())
-        log(kind="eval", step=step, n_terminations=n_term, **res)
+        log(kind="eval", step=step, **counters(), **res)
         print(f"[{step:>8}] eval {res['mean_return']:8.1f} +- {res['std_return']:7.1f} | "
               f"terminations {n_term} | bc_w {agent.bc_weight:.2f}"
-              + (f" | expert_frac {switch.stats()['expert_frac']:.3f} tau {switch.tau}" if switch else ""),
+              + (f" | interventions {switch.n_alarms} expert_frac {switch.stats()['expert_frac']:.3f}"
+                 f" tau {switch.tau}" if switch else ""),
               flush=True)
         return res
 
     agent.bc_weight = bc_sched(0)  # so the step-0 eval reports the scheduled weight, not the ckpt default
-    do_eval(0, 0)
+    do_eval(0)
     obs = reset_fn(env, rng)
-    ep_ret, ep_len, n_episodes, n_term = 0.0, 0, 0, 0
     ep_expert, n_term_expert = 0, 0
     alarms0 = 0  # switch.n_alarms at episode start -> takeovers this episode
     window, t0 = {}, time.time()  # update stats accumulated over the current log window
@@ -108,7 +118,7 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
         if term or trunc:
             n_episodes += 1
             n_term += int(term)
-            ep = dict(kind="episode", step=step, n_terminations=n_term, episode=n_episodes,
+            ep = dict(kind="episode", step=step, **counters(), episode=n_episodes,
                       ret=float(ep_ret), length=ep_len, terminated=bool(term))
             if switch is not None:
                 n_term_expert += int(term and use_expert)
@@ -132,16 +142,16 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
         if step % cfg.log_every == 0 and window:
             # window means; actor stats average over the (delayed) actor updates only
             sw = {"switch_" + k: v for k, v in switch.stats().items()} if switch is not None else {}
-            log(kind="train", step=step, n_terminations=n_term, bc_weight=agent.bc_weight,
+            log(kind="train", step=step, **counters(), bc_weight=agent.bc_weight,
                 sps=cfg.log_every / (time.time() - t0), **{k: float(np.mean(v)) for k, v in window.items()}, **sw)
             window, t0 = {}, time.time()
         if step % cfg.eval_every == 0:
-            do_eval(step, n_term)
+            do_eval(step)
         if save_fn is not None and step % cfg.save_every == 0:
             save_fn("latest")
     if save_fn is not None:
         save_fn("final")
-    out = {"n_terminations": n_term, "n_episodes": n_episodes}
+    out = {**counters(), "n_episodes": n_episodes}
     if switch is not None:
         out.update(n_terminations_expert=n_term_expert, **{"switch_" + k: v for k, v in switch.stats().items()})
     return out
