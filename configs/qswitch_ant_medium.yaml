@@ -28,9 +28,10 @@ online:
   log_every: 1000
 expert_from: results/o2o_ant_medium/seed0  # frozen expert (phase-1 O2O run)
 switch:                                     # notes/switch_signal.md
-  alpha: 0.01                               # target alarm rate per decision point
-  window: 10_000                            # W: calibration window (decision points)
-  rescore_every: 1000                       # N: env steps between re-scoring the window
-  burn_in: 25                               # m: episode-start steps excluded (agent starts at rest)
-  takeover_steps: 10                        # k: expert steps per takeover (~alpha*k expert-step fraction)
-  min_calib: 2000                           # no alarms before the window holds this many points
+  alpha_start: 0.1                          # target alarm rate per decision point, annealed linearly ...
+  alpha_end: 0.005                           # ... to this ...
+  alpha_anneal_steps: 100_000               # ... over this many env steps
+  episodes: 10                              # E: last completed episodes in the calibration window
+  steps_per_episode: 100                    # H: decision points sampled uniformly from each episode
+  burn_in: 10                               # m: episode-start steps excluded (agent starts at rest)
+  takeover_steps: 3                        # k: expert steps per takeover (~alpha*k expert-step fraction)
