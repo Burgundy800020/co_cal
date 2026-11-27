@@ -19,8 +19,8 @@ online:
   random_steps: 0
   critic_warmup: 5_000                # critic-only updates while it adapts to online data
   expl_noise: 0.1
-  bc_weight_start: 0.7                # TD3+BC ...
-  bc_weight_end:  0.4                 # ... -> TD3
+  bc_weight_start:  1.0               # TD3+BC ...
+  bc_weight_end:  0.7                 # ... -> TD3
   bc_anneal_steps: 160_000
   eval_every: 20_000
   eval_episodes: 20
@@ -29,9 +29,9 @@ online:
 expert_from: results/expert_recovery_ant_medium  # frozen expert: seed2 O2O + recovery training (20261127-121118)
 switch:                                     # notes/switch_signal.md
   alpha_start: 0.1                          # target alarm rate per decision point, annealed linearly ...
-  alpha_end: 0.005                           # ... to this ...
-  alpha_anneal_steps: 100_000               # ... over this many env steps
+  alpha_end: 0.01                           # ... to this ...
+  alpha_anneal_steps: 160_000               # ... over this many env steps
   episodes: 10                              # E: last completed episodes in the calibration window
   steps_per_episode: 100                    # H: decision points sampled uniformly from each episode
-  burn_in: 10                               # m: episode-start steps excluded (agent starts at rest)
-  takeover_steps: 8                        # k: expert steps per takeover (~alpha*k expert-step fraction)
+  burn_in: 15                               # m: episode-start steps excluded (agent starts at rest)
+  takeover_steps: 15                        # k: expert steps per takeover (~alpha*k expert-step fraction)
