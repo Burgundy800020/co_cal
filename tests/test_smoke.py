@@ -92,6 +92,7 @@ def test_q_switch_reservoir():
     ts = sw.window_data()[0][:, 0]
     assert ts.min() >= 5 and len(ts) == 200 * 20
     assert abs(ts.mean() - 52) < 2                                   # uniform over 5..99
+    sw = QSwitch(QSwitchConfig(episodes=2, steps_per_episode=20, burn_in=5), 3)  # not full -> no alarms
     for t in range(12):                                             # short episode: keeps all 7 points
         sw.decide(agent, np.array([t, 0, 0], np.float32), t)
     sw.reset_episode()
@@ -143,3 +144,20 @@ def test_dagger():
     ev = [dict(mean_return=x) for x in (1, 5, 2, 6, 7)]
     assert convergence_point(ev, 5)["mean_return"] == 5 and convergence_point(ev, 5, 2)["mean_return"] == 6
     assert convergence_point(ev, 8) is None
+
+
+def test_recovery_restore():
+    """Restoring a saved MuJoCo state reproduces the trajectory (Ant-v5)."""
+    import gymnasium as gym
+    from safe_f2o.recovery import restore, sim_state
+    env = gym.make("Ant-v5")
+    for k in range(5):
+        obs, _ = env.reset(seed=k)
+        rng = np.random.default_rng(k)
+        for _ in range(20 + 10 * k):
+            obs, *_ = env.step(rng.uniform(-1, 1, 8).astype(np.float32))
+        qpos, qvel = sim_state(env)
+        acts = rng.uniform(-1, 1, (20, 8)).astype(np.float32)
+        ref = [env.step(a)[0] for a in acts]
+        assert np.array_equal(restore(env, qpos, qvel, seed=99, obs=obs), obs)
+        assert all(np.allclose(env.step(a)[0], r, atol=1e-8) for a, r in zip(acts, ref))

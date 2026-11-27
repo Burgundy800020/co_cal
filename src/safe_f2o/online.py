@@ -7,6 +7,7 @@ Hooks for later phases:
   - `switch` + `expert_fn`: budgeted expert intervention. `switch.decide(agent, norm_obs, t_in_episode)`
     says whether the expert acts this step; `expert_fn(raw_obs) -> action` (no exploration noise).
     Expert transitions go to the same buffer; terminations under expert control still count.
+  - `extra_eval(agent, step) -> dict`: extra metrics merged into each eval row (e.g. recovery eval).
 The agent only needs `act(obs)`, `update(buffer, batch_size, update_actor)` and a `bc_weight` attr.
 """
 import time
@@ -56,7 +57,7 @@ def default_reset(env, rng):
 
 def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm = None, logger=None,
                save_fn=None, seed=0, reset_fn=default_reset, on_episode_end=None, switch=None,
-               expert_fn=None):
+               expert_fn=None, extra_eval=None):
     """Online interaction + training. Buffer stores *normalised* observations.
 
     Logs (via `logger.log(**kw)`) rows with kind in {"episode", "train", "eval"}, each carrying
@@ -84,11 +85,13 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
 
     def do_eval(step):
         res, _ = evaluate(eval_env, agent.act, cfg.eval_episodes, seed=eval_seed, normalize=norm.as_tuple())
-        log(kind="eval", step=step, **counters(), **res)
+        extra = extra_eval(agent, step) if extra_eval is not None else {}
+        log(kind="eval", step=step, **counters(), **res, **extra)
         print(f"[{step:>8}] eval {res['mean_return']:8.1f} +- {res['std_return']:7.1f} | "
               f"terminations {n_term} | bc_w {agent.bc_weight:.2f}"
               + (f" | interventions {switch.n_alarms} expert_frac {switch.stats()['expert_frac']:.3f}"
-                 f" tau {switch.tau}" if switch else ""),
+                 f" tau {switch.tau}" if switch else "")
+              + "".join(f" | {k} {v:.3f}" for k, v in extra.items() if k.startswith("recovery_survival")),
               flush=True)
         return res
 
