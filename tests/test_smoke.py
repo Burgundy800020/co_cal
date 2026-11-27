@@ -96,3 +96,50 @@ def test_q_switch_reservoir():
         sw.decide(agent, np.array([t, 0, 0], np.float32), t)
     sw.reset_episode()
     assert len(sw.window[-1][0]) == 7 and sw.window[-1][1] == 7
+
+
+class _ToyEnv:
+    """1-step-reward toy env: obs ~ N(0, 1)^3, terminates when |obs[0]| > 2 (else truncates at 20 steps)."""
+    def __init__(self):
+        from gymnasium.spaces import Box
+        self.observation_space = Box(-np.inf, np.inf, (3,), np.float32)
+        self.action_space = Box(-1.0, 1.0, (2,), np.float32)
+        self.rng, self.t = np.random.default_rng(0), 0
+
+    def reset(self, seed=None):
+        if seed is not None:
+            self.rng = np.random.default_rng(seed)
+        self.t = 0
+        return self.rng.normal(size=3).astype(np.float32), {}
+
+    def step(self, a):
+        self.t += 1
+        o = self.rng.normal(size=3).astype(np.float32)
+        return o, -float(np.sum((a - np.tanh(o[:2])) ** 2)), bool(abs(o[0]) > 2), self.t >= 20, {}
+
+
+def test_dagger():
+    from safe_f2o.dagger import DAggerConfig, convergence_point, run_dagger
+
+    class Log:
+        rows = []
+        def log(self, **kw): self.rows.append(kw)
+
+    __import__("torch").manual_seed(0)
+    np.random.seed(0)
+    agent, lg = TD3BC(3, 2, 1.0), Log()
+    expert_fn = lambda o: np.tanh(o[:2])
+    cfg = DAggerConfig(total_steps=1000, steps_per_round=200, updates_per_round=200, batch_size=64, lr=1e-3,
+                       beta=0.5, beta_decay=0.5, eval_episodes=2, expert_eval_episodes=2)
+    out = run_dagger(agent, _ToyEnv(), _ToyEnv(), cfg, expert_fn, logger=lg)
+    rounds = [r for r in lg.rows if r["kind"] == "round"]
+    eps = [r for r in lg.rows if r["kind"] == "episode"]
+    assert len(rounds) == 5 and out["n_labels"] == 1000 and out["n_rounds"] == 5
+    assert [r["beta"] for r in rounds] == [0.5, 0.25, 0.125, 0.0625, 0.03125]
+    assert rounds[-1]["label_mse"] < rounds[0]["label_mse"] / 2           # learner imitates the expert
+    assert out["n_terminations"] == sum(e["terminated"] for e in eps) > 0
+    assert out["n_terminations_expert"] == sum(e["terminated_under_expert"] for e in eps)
+    assert 0 < out["n_expert_steps"] < 1000
+    ev = [dict(mean_return=x) for x in (1, 5, 2, 6, 7)]
+    assert convergence_point(ev, 5)["mean_return"] == 5 and convergence_point(ev, 5, 2)["mean_return"] == 6
+    assert convergence_point(ev, 8) is None
