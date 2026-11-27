@@ -3,6 +3,9 @@
 Phase 1 of expert training; also the "standard offline-to-online TD3" baseline.
 With `expert_from` + `switch` in the config: budgeted expert intervention (Q switch,
 notes/switch_signal.md) -- the expert (a frozen run dir) acts when the learner's Q is in the low tail.
+With `recovery` in the config: recovery-expert training -- a fraction of training episodes start from
+learner pre-termination states (drivers/collect_recovery_states.py), and evals also report how often
+the policy survives from held-out such states.
 Artefacts -> runs/<name>/<timestamp>/ in the same layout as offline runs (so the result is loadable
 by `checkpoint.load_agent` as the next phase's init).
 
@@ -22,7 +25,8 @@ from safe_f2o.config import load_config
 from safe_f2o.data import load_offline, make_env
 from safe_f2o.intervention import QSwitch, QSwitchConfig
 from safe_f2o.logging_utils import JsonlLogger, make_run_dir, save_config, write_json
-from safe_f2o.online import OnlineConfig, run_online
+from safe_f2o.online import OnlineConfig, default_reset, run_online
+from safe_f2o.recovery import RecoveryStarts
 from safe_f2o.replay_buffer import MixedBuffer, ReplayBuffer
 from plot_online import main as plot_online
 
@@ -77,10 +81,23 @@ def main():
                          seed=cfg["seed"])
         print("expert:", cfg["expert_from"], "| switch:", switch.cfg)
 
+    reset_fn, extra_eval = default_reset, None
+    if cfg.get("recovery"):
+        rc = cfg["recovery"]
+        starts = RecoveryStarts(rc["states"], lead=tuple(rc.get("lead", (5, 50))), min_t=rc.get("min_t", 0),
+                                eval_frac=rc.get("eval_frac", 0.2), seed=cfg["seed"])
+        reset_fn = starts.reset_fn(rc.get("reset_prob", 0.5))
+        rec_env = make_env(dataset)
+        extra_eval = lambda ag, step: starts.evaluate(rec_env, lambda o: ag.act(norm(o)),
+                                                      n_states=rc.get("eval_states", 200),
+                                                      horizon=rc.get("eval_horizon", 100), seed=cfg["seed"])
+        print(f"recovery starts: {len(starts.train_idx)} train / {len(starts.eval_idx)} eval states "
+              f"({starts.n_episodes}) | reset_prob {rc.get('reset_prob', 0.5)}")
+
     log = JsonlLogger(os.path.join(run_dir, "train_log.jsonl"))
     out = run_online(agent, env, eval_env, buf, ocfg, norm=norm, logger=log, seed=cfg["seed"],
                      save_fn=lambda tag: agent.save(os.path.join(run_dir, "model.pt")),
-                     switch=switch, expert_fn=expert_fn)
+                     switch=switch, expert_fn=expert_fn, reset_fn=reset_fn, extra_eval=extra_eval)
     log.close()
     write_json(os.path.join(run_dir, "done.json"), {"steps": ocfg.total_steps, **out})
     plot_online(run_dir, os.path.join(run_dir, "figures"))
