@@ -1,0 +1,20 @@
+{
+  "steps": 10000,
+  "n_terminations": 19,
+  "n_terminations_expert": 0,
+  "n_labels": 10000,
+  "n_expert_steps": 0,
+  "n_episodes": 24,
+  "n_rounds": 5,
+  "expert_return": 4202.988474627991,
+  "target_return": 3782.689627165192,
+  "best_return": 4057.4937541954955,
+  "converged": true,
+  "converged_at": {
+    "step": 10000,
+    "round": 5,
+    "n_terminations": 19,
+    "n_labels": 10000,
+    "mean_return": 4057.4937541954955
+  }
+}

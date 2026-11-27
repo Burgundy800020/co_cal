@@ -1,0 +1,22 @@
+# DAgger baseline: offline TD3+BC Ant policy as learner init, phase-1 O2O run as frozen expert.
+# The learner acts (beta = 0), the expert labels every visited state, BC on the aggregate after each round.
+name: dagger_ant_medium
+init_from: results/td3bc_ant_medium        # learner init (offline checkpoint)
+expert_from: results/o2o_ant_medium/seed2  # frozen expert (same as the Q-switch runs)
+dataset: null                              # null -> checkpoint's dataset (also defines the env)
+seed: 0
+device: cpu
+dagger:
+  total_steps: 10_000
+  steps_per_round: 2000          # env steps per round (episodes continue across rounds)
+  updates_per_round: 4000        # BC steps on the aggregate per round (warm-started actor)
+  batch_size: 256
+  lr: 3.0e-4
+  beta: 0.0                       # prob. the expert executes a step (round i: beta * beta_decay**i)
+  beta_decay: 1.0
+  expl_noise: 0.0
+  eval_every_rounds: 1
+  eval_episodes: 40
+  expert_eval_episodes: 40
+  converge_frac: 0.9              # converged: eval mean >= 0.9 x expert eval mean ...
+  converge_patience: 1            # ... at this many consecutive evals

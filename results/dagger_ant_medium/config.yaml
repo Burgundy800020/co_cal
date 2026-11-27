@@ -1,0 +1,32 @@
+algo:
+  alpha: 4.0
+  gamma: 0.99
+  hidden:
+  - 256
+  - 256
+  lr: 0.0003
+  noise_clip: 0.5
+  policy_delay: 2
+  policy_noise: 0.2
+  tau: 0.005
+dagger:
+  batch_size: 256
+  beta: 0.0
+  beta_decay: 1.0
+  converge_frac: 0.9
+  converge_patience: 1
+  eval_episodes: 40
+  eval_every_rounds: 1
+  expert_eval_episodes: 40
+  expl_noise: 0.0
+  lr: 0.0003
+  steps_per_round: 2000
+  total_steps: 10000
+  updates_per_round: 4000
+dataset: mujoco/ant/medium-v0
+device: cpu
+expert_from: results/o2o_ant_medium/seed2
+init_from: results/td3bc_ant_medium
+name: dagger_ant_medium
+normalize_state: true
+seed: 0
