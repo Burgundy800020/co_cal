@@ -1,0 +1,35 @@
+# Recovery expert: continue online TD3 from the phase-1 O2O expert (seed2), with a share of training
+# episodes started from states the learner visited shortly before terminating.
+# States: python drivers/collect_recovery_states.py results/td3bc_ant_medium --out runs/recovery_states/ant_medium.npz
+name: expert_recovery_ant_medium
+init_from: results/o2o_ant_medium/seed2   # starting expert
+dataset: null                             # null -> checkpoint's dataset (also defines the env)
+seed: 0
+device: cpu
+offline_data: true                        # keep the offline data in replay, as in phase 1
+online_frac: 0.5
+load_optim: false
+algo_overrides: {lr: 1.0e-4, alpha: 1.0}  # same as phase 1
+online:
+  total_steps: 200_000
+  batch_size: 256
+  utd: 1
+  learning_starts: 0
+  random_steps: 0
+  critic_warmup: 5_000                    # critic adapts to the new start-state distribution first
+  expl_noise: 0.1
+  bc_weight_start: 0.3                    # phase 1 ended at 0.3; keep it there
+  bc_weight_end: 0.3
+  bc_anneal_steps: 200_000
+  eval_every: 20_000
+  eval_episodes: 20
+  save_every: 20_000
+  log_every: 1000
+recovery:
+  states: runs/recovery_states/ant_medium.npz  # from drivers/collect_recovery_states.py
+  reset_prob: 0.5                         # fraction of training episodes started from a recovery state
+  lead: [5, 50]                           # states 5..50 steps before the learner's termination
+  min_t: 0                                # drop states earlier than this step of the learner's episode
+  eval_frac: 0.2                          # held-out learner episodes for the recovery eval
+  eval_states: 200                        # recovery eval: up to this many held-out states ...
+  eval_horizon: 100                       # ... survived = no termination within this many steps

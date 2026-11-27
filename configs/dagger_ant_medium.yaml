@@ -4,10 +4,10 @@ name: dagger_ant_medium
 init_from: results/td3bc_ant_medium        # learner init (offline checkpoint)
 expert_from: results/o2o_ant_medium/seed2  # frozen expert (same as the Q-switch runs)
 dataset: null                              # null -> checkpoint's dataset (also defines the env)
-seed: 0
+seed: 2 
 device: cpu
 dagger:
-  total_steps: 10_000
+  total_steps: 16_000
   steps_per_round: 2000          # env steps per round (episodes continue across rounds)
   updates_per_round: 4000        # BC steps on the aggregate per round (warm-started actor)
   batch_size: 256
