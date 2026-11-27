@@ -47,13 +47,29 @@ def main(run_dir, out=os.path.join("results", "figures"), ema_alpha=0.05):
         ax.legend(fontsize=8)
 
     ax = axes[1, 0]
-    ax.plot([r["step"] for r in ep], [r["n_terminations"] for r in ep])
+    ep_st = [r["step"] for r in ep]
+    ax.plot(ep_st, [r["n_terminations"] for r in ep], color="C0", label="terminations (total)")
+    if ep and "n_terminations_expert" in ep[-1]:  # switch runs: split by who was in control at termination
+        n_exp = [r.get("n_terminations_expert", 0) for r in ep]
+        ax.plot(ep_st, [r["n_terminations"] - e for r, e in zip(ep, n_exp)], color="C2", ls="--",
+                label="learner terminations")
+        ax.plot(ep_st, n_exp, color="C3", ls="--", label="expert terminations")
     ax.set_xlabel("env steps"); ax.set_ylabel("cumulative terminations")
+    rows = [r for r in tr if "n_interventions" in r]  # switch runs only; train rows give a regular grid
+    if rows:
+        ax2 = ax.twinx()
+        ax2.plot([r["step"] for r in rows], [r["n_interventions"] for r in rows], color="C1",
+                 label="expert interventions")
+        ax2.set_ylabel("cumulative interventions")
+        ax.legend(loc="upper left", fontsize=8); ax2.legend(loc="lower right", fontsize=8)
 
     ax = axes[1, 1]
     st = [r["step"] for r in tr]
     if tr:
         ax.plot(st, [r["q1"] for r in tr], color="C2", label="mean Q1(s,a)")
+        taus = [(r["step"], r["switch_tau"]) for r in tr if r.get("switch_tau") is not None]
+        if taus:  # switch runs: threshold on the same Q scale (score = min(Q1,Q2)(s, pi(s)))
+            ax.plot(*zip(*taus), color="C3", label="switch τ")
         ax.set_ylabel("Q"); ax.set_xlabel("env steps")
         ax2 = ax.twinx()
         ax2.plot(st, [r["bc_weight"] for r in tr], color="C1", ls="--", label="bc_weight")

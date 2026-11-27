@@ -73,7 +73,8 @@ def main():
     if cfg.get("expert_from"):
         expert, expert_norm, _ = load_agent(cfg["expert_from"], env, cfg["device"], load_optim=False)
         expert_fn = lambda obs: expert.act(expert_norm(obs))  # raw obs; expert uses its own normaliser
-        switch = QSwitch(QSwitchConfig.from_dict(cfg.get("switch")), env.observation_space.shape[0])
+        switch = QSwitch(QSwitchConfig.from_dict(cfg.get("switch")), env.observation_space.shape[0],
+                         seed=cfg["seed"])
         print("expert:", cfg["expert_from"], "| switch:", switch.cfg)
 
     log = JsonlLogger(os.path.join(run_dir, "train_log.jsonl"))
