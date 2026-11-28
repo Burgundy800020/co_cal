@@ -1,0 +1,55 @@
+% Q-Switch pseudocode (LaTeX version of notes/qswitch_pseudocode.md).
+% Build: latexmk -pdf qswitch_pseudocode.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmiccomment[1]{\hfill$\triangleright$ #1}
+\newcommand{\Doff}{\mathcal{D}_{\mathrm{off}}}
+\newcommand{\Don}{\mathcal{D}_{\mathrm{on}}}
+\newcommand{\piE}{\pi_{E}}
+\newcommand{\pith}{\pi_\theta}
+
+\pagestyle{empty}
+\begin{document}
+
+\begin{algorithm}[t]
+\caption{Q-Switch: offline-to-online fine-tuning with budgeted expert takeovers}
+\label{alg:qswitch}
+\begin{algorithmic}[1]
+\Require offline data $\Doff$; offline-pretrained learner $(\pith, Q_{\phi_1}, Q_{\phi_2})$; expert $\piE$;
+  alarm-rate schedule $\alpha(t)$; BC-weight schedule $\beta(t)$;
+  window $E$ episodes $\times$ $H$ samples; takeover length $k$
+\Statex \textbf{Score:} $q(s) \coloneqq \min_{j} Q_{\phi_j}\big(s, \pith(s)\big)$
+\State $\Don \gets \emptyset$;\; $\mathcal{W} \gets \emptyset$;\; $\tau \gets -\infty$
+  \Comment{no alarms until $\mathcal{W}$ holds $E$ episodes}
+\For{episode $= 1, 2, \dots$}
+  \State $s_0 \sim \rho_0$;\; $R \gets \emptyset$;\; $n \gets 0$;\; $c \gets 0$
+    \Comment{reservoir, \#decision points, expert steps left}
+  \For{$h = 0, 1, \dots$ until episode ends}
+    \If{$c = 0$} \Comment{decision point}
+      \State add $s_h$ to $R$ by reservoir sampling ($|R| \le H$);\; $n \gets n + 1$
+      \If{$q(s_h) < \tau$} $c \gets k$ \Comment{alarm}
+      \EndIf
+    \EndIf
+    \If{$c > 0$}
+      \State $a_h \gets \piE(s_h)$;\; $c \gets c - 1$
+    \Else
+      \State $a_h \gets \pith(s_h) + \text{noise}$
+    \EndIf
+    \State execute $a_h$; add $(s_h, a_h, r_h, s_{h+1})$ to $\Don$
+    \State TD3+BC update with BC weight $\beta(t)$ on a batch drawn half from $\Doff$, half from $\Don$
+  \EndFor
+  \State add $(R, n)$ to $\mathcal{W}$, keeping the last $E$ episodes
+  \If{$|\mathcal{W}| = E$} \Comment{re-score with the current critic}
+    \State $\tau \gets$ weighted conformal lower $\alpha(t)$-quantile of $\{q(s) : s \in R_i,\ (R_i, n_i) \in \mathcal{W}\}$,
+      \Statex \hspace{\algorithmicindent}\hspace{\algorithmicindent} each $s \in R_i$ weighted by $n_i / |R_i|$
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
