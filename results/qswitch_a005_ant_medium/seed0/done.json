@@ -1,0 +1,23 @@
+{
+  "steps": 160000,
+  "n_terminations": 127,
+  "n_interventions": 2591,
+  "n_expert_steps": 37718,
+  "n_episodes": 237,
+  "best_return": 4673.039252564655,
+  "best_step": 120000,
+  "n_terminations_expert": 103,
+  "switch_tau": 350.3351135253906,
+  "switch_alpha": 0.01,
+  "switch_n_decisions": 121308,
+  "switch_n_alarms": 2591,
+  "switch_n_expert_steps": 37718,
+  "switch_alarm_rate": 0.021358855145579846,
+  "switch_expert_frac": 0.2357375,
+  "switch_last_score": 357.2159118652344,
+  "switch_window_episodes": 10,
+  "switch_window_points": 1000,
+  "switch_window_steps": 6354,
+  "switch_win_score_mean": 421.0983763379033,
+  "switch_win_score_min": -301.27972412109375
+}

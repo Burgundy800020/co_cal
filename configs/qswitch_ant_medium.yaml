@@ -24,11 +24,10 @@ online:
   bc_anneal_steps: 160_000
   eval_every: 20_000
   eval_episodes: 20
-  save_every: 20_000
   log_every: 1000
 expert_from: results/expert_recovery_ant_medium  # frozen expert: seed2 O2O + recovery training (20261127-121118)
 switch:                                     # notes/switch_signal.md
-  alpha_start: 0.1                          # target alarm rate per decision point, annealed linearly ...
+  alpha_start: 0.05                          # target alarm rate per decision point, annealed linearly ...
   alpha_end: 0.01                           # ... to this ...
   alpha_anneal_steps: 160_000               # ... over this many env steps
   episodes: 10                              # E: last completed episodes in the calibration window

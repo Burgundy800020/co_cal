@@ -24,5 +24,4 @@ online:
   bc_anneal_steps: 200_000
   eval_every: 20_000
   eval_episodes: 20
-  save_every: 20_000
   log_every: 1000

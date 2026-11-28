@@ -1,0 +1,46 @@
+algo:
+  alpha: 1.0
+  gamma: 0.99
+  hidden:
+  - 256
+  - 256
+  lr: 0.0001
+  noise_clip: 0.5
+  policy_delay: 2
+  policy_noise: 0.2
+  tau: 0.005
+algo_overrides:
+  alpha: 1.0
+  lr: 0.0001
+dataset: mujoco/ant/medium-v0
+device: cpu
+expert_from: results/expert_recovery_ant_medium
+init_from: results/td3bc_ant_medium
+load_optim: false
+name: qswitch_a005_ant_medium_seed0
+normalize_state: true
+offline_data: true
+online:
+  batch_size: 256
+  bc_anneal_steps: 160000
+  bc_weight_end: 0.7
+  bc_weight_start: 1.0
+  critic_warmup: 5000
+  eval_episodes: 20
+  eval_every: 20000
+  expl_noise: 0.1
+  learning_starts: 0
+  log_every: 1000
+  random_steps: 0
+  total_steps: 160000
+  utd: 1
+online_frac: 0.5
+seed: 0
+switch:
+  alpha_anneal_steps: 160000
+  alpha_end: 0.01
+  alpha_start: 0.05
+  burn_in: 15
+  episodes: 10
+  steps_per_episode: 100
+  takeover_steps: 15
