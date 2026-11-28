@@ -43,7 +43,6 @@ class OnlineConfig:
     bc_anneal_steps: int = 100_000
     eval_every: int = 10_000
     eval_episodes: int = 10
-    save_every: int = 50_000
     log_every: int = 1000
 
     @classmethod
@@ -63,7 +62,8 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
     Logs (via `logger.log(**kw)`) rows with kind in {"episode", "train", "eval"}, each carrying
     `step` (env steps) and `n_terminations` (cumulative online terminations); with a switch also
     `n_interventions` (cumulative expert takeovers) and `n_expert_steps` (cumulative).
-    `save_fn(tag)` is called periodically ("latest") and at the end ("final").
+    `save_fn("best")` is called on each new best eval mean return (incl. the step-0 eval), so only the
+    best-eval weights are kept. Returns `best_return` / `best_step` alongside the final counters.
     """
     norm = norm or StateNorm()
     rng = np.random.default_rng(seed)
@@ -75,6 +75,7 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
     eval_seed = seed + 10_000
 
     ep_ret, ep_len, n_episodes, n_term = 0.0, 0, 0, 0
+    best, best_step = -np.inf, None
 
     def counters():
         """Cumulative cost counters carried by every log row."""
@@ -84,6 +85,7 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
         return c
 
     def do_eval(step):
+        nonlocal best, best_step
         res, _ = evaluate(eval_env, agent.act, cfg.eval_episodes, seed=eval_seed, normalize=norm.as_tuple())
         extra = extra_eval(agent, step) if extra_eval is not None else {}
         log(kind="eval", step=step, **counters(), **res, **extra)
@@ -93,6 +95,10 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
                  f" tau {switch.tau}" if switch else "")
               + "".join(f" | {k} {v:.3f}" for k, v in extra.items() if k.startswith("recovery_survival")),
               flush=True)
+        if res["mean_return"] > best:
+            best, best_step = res["mean_return"], step
+            if save_fn is not None:
+                save_fn("best")
         return res
 
     agent.bc_weight = bc_sched(0)  # so the step-0 eval reports the scheduled weight, not the ckpt default
@@ -150,11 +156,7 @@ def run_online(agent, env, eval_env, buffer, cfg: OnlineConfig, norm: StateNorm 
             window, t0 = {}, time.time()
         if step % cfg.eval_every == 0:
             do_eval(step)
-        if save_fn is not None and step % cfg.save_every == 0:
-            save_fn("latest")
-    if save_fn is not None:
-        save_fn("final")
-    out = {**counters(), "n_episodes": n_episodes}
+    out = {**counters(), "n_episodes": n_episodes, "best_return": float(best), "best_step": best_step}
     if switch is not None:
         out.update(n_terminations_expert=n_term_expert, **{"switch_" + k: v for k, v in switch.stats().items()})
     return out

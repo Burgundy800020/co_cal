@@ -7,7 +7,7 @@ With `recovery` in the config: recovery-expert training -- a fraction of trainin
 learner pre-termination states (drivers/collect_recovery_states.py), and evals also report how often
 the policy survives from held-out such states.
 Artefacts -> runs/<name>/<timestamp>/ in the same layout as offline runs (so the result is loadable
-by `checkpoint.load_agent` as the next phase's init).
+by `checkpoint.load_agent` as the next phase's init). model.pt holds the best-eval-return weights only.
 
 Usage: python drivers/train_online.py configs/online_td3_ant_medium.yaml [online.total_steps=5000 seed=1 ...]
 """

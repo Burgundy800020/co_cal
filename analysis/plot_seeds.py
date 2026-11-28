@@ -6,9 +6,9 @@ Return-vs-terminations: each seed reaches a given termination count at a differe
 eval-return curve is linearly interpolated onto a common termination grid, up to the smallest final
 count across seeds (so every grid point averages all seeds).
 
-Several experiments are overlaid in one figure (one colour each, legend = experiment name).
+Several experiments are overlaid in one figure (one colour each, legend = --labels, default the exp dir name).
 
-Usage: python analysis/plot_seeds.py <exp_dir with seed*/ run dirs> [<exp_dir> ...] [--out results/figures]
+Usage: python analysis/plot_seeds.py <exp_dir with seed*/ run dirs> [<exp_dir> ...] [--labels L1 L2 ...] [--out results/figures]
   one exp  -> <out>/<exp>_seeds.png
   several  -> <out>/<exp1>_vs_<exp2>....png
 """
@@ -59,12 +59,12 @@ def style(ax, xlabel, ylabel, title):
         ax.spines[side].set_visible(False)
 
 
-def plot_exp(axes, exp_dir, color):
+def plot_exp(axes, exp_dir, color, name=None):
     runs = sorted(d for d in glob.glob(os.path.join(exp_dir, "seed*")) if os.path.isdir(d))
     assert runs, f"no seed*/ run dirs in {exp_dir}"
     seeds = [load_seed(d) for d in runs]
     n = len(seeds)
-    label = f"{os.path.basename(os.path.normpath(exp_dir))} ({n} seeds)"
+    label = f"{name or os.path.basename(os.path.normpath(exp_dir))} ({n} seeds)"
 
     # 1) eval return vs env steps (all seeds share eval steps)
     steps = seeds[0]["eval_step"]
@@ -87,17 +87,19 @@ def plot_exp(axes, exp_dir, color):
     band(axes[2], sgrid, np.stack(ys), color, label)
 
 
-def main(exp_dirs, out=os.path.join("results", "figures")):
+def main(exp_dirs, out=os.path.join("results", "figures"), labels=None):
     names = [os.path.basename(os.path.normpath(d)) for d in exp_dirs]
+    labels = labels or names
+    assert len(labels) == len(exp_dirs), "need one label per exp dir"
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
-    for d, color in zip(exp_dirs, COLORS):
-        plot_exp(axes, d, color)
+    for d, color, lab in zip(exp_dirs, COLORS, labels):
+        plot_exp(axes, d, color, lab)
     style(axes[0], "env steps", "eval return", "Eval return vs env steps (mean ± 1 std over seeds)")
     style(axes[1], "online terminations", "eval return", "Eval return vs online terminations")
     style(axes[2], "env steps", "cumulative terminations", "Online terminations vs env steps")
     if len(exp_dirs) > 1:
         axes[0].legend(fontsize=8, loc="lower right", frameon=False)
-    fig.suptitle(" vs ".join(names), x=0.01, ha="left", fontsize=11)
+    fig.suptitle(" vs ".join(labels), x=0.01, ha="left", fontsize=11)
     plt.tight_layout()
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, (f"{names[0]}_seeds" if len(names) == 1 else "_vs_".join(names)) + ".png")
@@ -109,6 +111,7 @@ def main(exp_dirs, out=os.path.join("results", "figures")):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("exp_dirs", nargs="+")
+    ap.add_argument("--labels", nargs="+", help="legend name per exp dir (default: dir name)")
     ap.add_argument("--out", default=os.path.join("results", "figures"))
     a = ap.parse_args()
-    main(a.exp_dirs, a.out)
+    main(a.exp_dirs, a.out, a.labels)
