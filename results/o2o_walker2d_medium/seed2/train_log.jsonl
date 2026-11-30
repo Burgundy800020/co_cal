@@ -1,0 +1,576 @@
+{"kind": "eval", "step": 0, "n_terminations": 0, "mean_return": 442.90145334732813, "std_return": 520.1136014636404, "returns": [106.96174676272616, 1277.465209787253, 72.74302647148224, 71.08606887474816, 1228.063913353531, 40.40467946273018, 82.60651277716914, 1442.6482164804868, 43.526786678096784, 732.3761395355996, 82.13483416115265, 106.33463828137874, 1190.0774036814507, 68.10829800383948, 89.01650813460768, 74.40189741975011, 67.14026977631943, 1230.1472565665435, 750.4036559067512, 102.38200483094711]}
+{"kind": "episode", "step": 419, "n_terminations": 1, "episode": 1, "ret": 1052.770973751478, "length": 419, "terminated": true}
+{"kind": "episode", "step": 813, "n_terminations": 2, "episode": 2, "ret": 1091.3793268888812, "length": 394, "terminated": true}
+{"kind": "train", "step": 1000, "n_terminations": 2, "bc_weight": 2.0, "sps": 242.61906402220643, "critic_loss": 219.29396409606935, "q1": 332.30739669799806, "q2": 332.37641616821287}
+{"kind": "episode", "step": 1060, "n_terminations": 3, "episode": 3, "ret": 382.0520427680737, "length": 247, "terminated": true}
+{"kind": "episode", "step": 1268, "n_terminations": 4, "episode": 4, "ret": 98.18009391718351, "length": 208, "terminated": true}
+{"kind": "train", "step": 2000, "n_terminations": 4, "bc_weight": 2.0, "sps": 277.20789270122356, "critic_loss": 569.2444676895142, "q1": 344.2650166015625, "q2": 344.27925030517576}
+{"kind": "episode", "step": 2268, "n_terminations": 4, "episode": 5, "ret": 1152.76053829335, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 2535, "n_terminations": 5, "episode": 6, "ret": 157.0456497884915, "length": 267, "terminated": true}
+{"kind": "episode", "step": 2676, "n_terminations": 6, "episode": 7, "ret": 64.29455005012056, "length": 141, "terminated": true}
+{"kind": "train", "step": 3000, "n_terminations": 6, "bc_weight": 2.0, "sps": 254.3190942142719, "critic_loss": 418.5917366027832, "q1": 358.8274404296875, "q2": 358.84079077148436}
+{"kind": "episode", "step": 3100, "n_terminations": 7, "episode": 8, "ret": 940.8273986603868, "length": 424, "terminated": true}
+{"kind": "train", "step": 4000, "n_terminations": 7, "bc_weight": 2.0, "sps": 264.1735795684294, "critic_loss": 371.7010312347412, "q1": 362.1858972473145, "q2": 362.1874502868652}
+{"kind": "episode", "step": 4100, "n_terminations": 7, "episode": 9, "ret": 1077.8649552419806, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 4326, "n_terminations": 8, "episode": 10, "ret": 115.29841743419607, "length": 226, "terminated": true}
+{"kind": "episode", "step": 4576, "n_terminations": 9, "episode": 11, "ret": 322.9216538610574, "length": 250, "terminated": true}
+{"kind": "episode", "step": 4697, "n_terminations": 10, "episode": 12, "ret": 17.091449055469504, "length": 121, "terminated": true}
+{"kind": "train", "step": 5000, "n_terminations": 10, "bc_weight": 2.0, "sps": 158.91998621429258, "critic_loss": 341.86357248687744, "q1": 369.971863861084, "q2": 369.9797593383789}
+{"kind": "episode", "step": 5484, "n_terminations": 11, "episode": 13, "ret": 2419.8564034432266, "length": 787, "terminated": true}
+{"kind": "episode", "step": 5596, "n_terminations": 12, "episode": 14, "ret": 9.400725574656496, "length": 112, "terminated": true}
+{"kind": "episode", "step": 5790, "n_terminations": 13, "episode": 15, "ret": 85.32410409793061, "length": 194, "terminated": true}
+{"kind": "episode", "step": 5907, "n_terminations": 14, "episode": 16, "ret": 15.858769563893269, "length": 117, "terminated": true}
+{"kind": "train", "step": 6000, "n_terminations": 14, "bc_weight": 1.995, "sps": 209.88622579108588, "critic_loss": 350.00100273132324, "q1": 374.41160317993166, "q2": 374.42044738769533, "actor_loss": -0.9197686816453934, "bc_loss": 0.04016362948343158, "q_term": 0.9999998207092285}
+{"kind": "episode", "step": 6036, "n_terminations": 15, "episode": 17, "ret": 25.201337095041826, "length": 129, "terminated": true}
+{"kind": "episode", "step": 6225, "n_terminations": 16, "episode": 18, "ret": 80.30510737021089, "length": 189, "terminated": true}
+{"kind": "episode", "step": 6391, "n_terminations": 17, "episode": 19, "ret": 58.14791285125432, "length": 166, "terminated": true}
+{"kind": "episode", "step": 6537, "n_terminations": 18, "episode": 20, "ret": 44.971879442778246, "length": 146, "terminated": true}
+{"kind": "episode", "step": 6699, "n_terminations": 19, "episode": 21, "ret": 55.47744177448499, "length": 162, "terminated": true}
+{"kind": "episode", "step": 6841, "n_terminations": 20, "episode": 22, "ret": 36.152174544555486, "length": 142, "terminated": true}
+{"kind": "train", "step": 7000, "n_terminations": 20, "bc_weight": 1.99, "sps": 202.31107003656916, "critic_loss": 272.3864430541992, "q1": 369.9356741027832, "q2": 369.95341290283204, "actor_loss": -0.9277848405838013, "bc_loss": 0.036243138562887904, "q_term": 0.9999999903440475}
+{"kind": "episode", "step": 7049, "n_terminations": 21, "episode": 23, "ret": 98.63590846581761, "length": 208, "terminated": true}
+{"kind": "episode", "step": 7190, "n_terminations": 22, "episode": 24, "ret": 35.964995431097606, "length": 141, "terminated": true}
+{"kind": "episode", "step": 7398, "n_terminations": 23, "episode": 25, "ret": 100.37558095886698, "length": 208, "terminated": true}
+{"kind": "episode", "step": 7562, "n_terminations": 24, "episode": 26, "ret": 57.45545082203662, "length": 164, "terminated": true}
+{"kind": "episode", "step": 7714, "n_terminations": 25, "episode": 27, "ret": 46.7232423375777, "length": 152, "terminated": true}
+{"kind": "episode", "step": 7893, "n_terminations": 26, "episode": 28, "ret": 71.16243285208785, "length": 179, "terminated": true}
+{"kind": "train", "step": 8000, "n_terminations": 26, "bc_weight": 1.985, "sps": 214.9423728174284, "critic_loss": 297.9924659576416, "q1": 363.5629306335449, "q2": 363.5781819458008, "actor_loss": -0.9305546064376831, "bc_loss": 0.03494102679938078, "q_term": 0.9999999921321869}
+{"kind": "episode", "step": 8097, "n_terminations": 27, "episode": 29, "ret": 95.82935184374497, "length": 204, "terminated": true}
+{"kind": "episode", "step": 8277, "n_terminations": 28, "episode": 30, "ret": 71.1932596920456, "length": 180, "terminated": true}
+{"kind": "episode", "step": 8421, "n_terminations": 29, "episode": 31, "ret": 40.102374133017605, "length": 144, "terminated": true}
+{"kind": "episode", "step": 8576, "n_terminations": 30, "episode": 32, "ret": 48.48276629571559, "length": 155, "terminated": true}
+{"kind": "episode", "step": 8723, "n_terminations": 31, "episode": 33, "ret": 40.09057430766162, "length": 147, "terminated": true}
+{"kind": "episode", "step": 8866, "n_terminations": 32, "episode": 34, "ret": 37.247272998388524, "length": 143, "terminated": true}
+{"kind": "train", "step": 9000, "n_terminations": 32, "bc_weight": 1.98, "sps": 171.40277939253684, "critic_loss": 267.37885427093505, "q1": 357.91070361328127, "q2": 357.9262022705078, "actor_loss": -0.9326841191053391, "bc_loss": 0.03395503691956401, "q_term": 0.9999999902248382}
+{"kind": "episode", "step": 9055, "n_terminations": 33, "episode": 35, "ret": 82.6960409976971, "length": 189, "terminated": true}
+{"kind": "episode", "step": 9207, "n_terminations": 34, "episode": 36, "ret": 47.993255327581004, "length": 152, "terminated": true}
+{"kind": "episode", "step": 9339, "n_terminations": 35, "episode": 37, "ret": 28.885799214347504, "length": 132, "terminated": true}
+{"kind": "episode", "step": 9484, "n_terminations": 36, "episode": 38, "ret": 36.51236789163481, "length": 145, "terminated": true}
+{"kind": "episode", "step": 9626, "n_terminations": 37, "episode": 39, "ret": 35.53802994008685, "length": 142, "terminated": true}
+{"kind": "episode", "step": 9757, "n_terminations": 38, "episode": 40, "ret": 25.00655026562481, "length": 131, "terminated": true}
+{"kind": "episode", "step": 9919, "n_terminations": 39, "episode": 41, "ret": 56.33444421060159, "length": 162, "terminated": true}
+{"kind": "train", "step": 10000, "n_terminations": 39, "bc_weight": 1.975, "sps": 190.97794337308807, "critic_loss": 259.298592628479, "q1": 353.11050784301756, "q2": 353.12249880981443, "actor_loss": -0.9337945331335068, "bc_loss": 0.03347941650822759, "q_term": 0.9999999899864197}
+{"kind": "episode", "step": 10086, "n_terminations": 40, "episode": 42, "ret": 58.609354394355094, "length": 167, "terminated": true}
+{"kind": "episode", "step": 10214, "n_terminations": 41, "episode": 43, "ret": 21.994114495025357, "length": 128, "terminated": true}
+{"kind": "episode", "step": 10343, "n_terminations": 42, "episode": 44, "ret": 24.255834343050637, "length": 129, "terminated": true}
+{"kind": "episode", "step": 10480, "n_terminations": 43, "episode": 45, "ret": 32.298423525642875, "length": 137, "terminated": true}
+{"kind": "episode", "step": 10604, "n_terminations": 44, "episode": 46, "ret": 16.58733171849593, "length": 124, "terminated": true}
+{"kind": "episode", "step": 10812, "n_terminations": 45, "episode": 47, "ret": 99.04552174310649, "length": 208, "terminated": true}
+{"kind": "episode", "step": 10967, "n_terminations": 46, "episode": 48, "ret": 50.83968513012768, "length": 155, "terminated": true}
+{"kind": "train", "step": 11000, "n_terminations": 46, "bc_weight": 1.97, "sps": 212.233746029065, "critic_loss": 248.78512364959718, "q1": 348.22678713989256, "q2": 348.23703103637695, "actor_loss": -0.9355532052516937, "bc_loss": 0.03267247164621949, "q_term": 0.9999999923706054}
+{"kind": "episode", "step": 11100, "n_terminations": 47, "episode": 49, "ret": 29.338224079352333, "length": 133, "terminated": true}
+{"kind": "train", "step": 12000, "n_terminations": 47, "bc_weight": 1.965, "sps": 206.98238058182113, "critic_loss": 260.7630514755249, "q1": 346.9779393615723, "q2": 346.9816628723145, "actor_loss": -0.9357528414726257, "bc_loss": 0.03265412950888276, "q_term": 0.9999999916553497}
+{"kind": "episode", "step": 12100, "n_terminations": 47, "episode": 50, "ret": 3603.8928268537934, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 12259, "n_terminations": 48, "episode": 51, "ret": 52.68812852446631, "length": 159, "terminated": true}
+{"kind": "episode", "step": 12378, "n_terminations": 49, "episode": 52, "ret": 17.399745107491647, "length": 119, "terminated": true}
+{"kind": "episode", "step": 12532, "n_terminations": 50, "episode": 53, "ret": 48.31000392794026, "length": 154, "terminated": true}
+{"kind": "episode", "step": 12649, "n_terminations": 51, "episode": 54, "ret": 49.04888444467233, "length": 117, "terminated": true}
+{"kind": "episode", "step": 12799, "n_terminations": 52, "episode": 55, "ret": 43.8384350068634, "length": 150, "terminated": true}
+{"kind": "episode", "step": 12941, "n_terminations": 53, "episode": 56, "ret": 35.8111255874176, "length": 142, "terminated": true}
+{"kind": "train", "step": 13000, "n_terminations": 53, "bc_weight": 1.96, "sps": 204.27714825028653, "critic_loss": 280.4397415771484, "q1": 350.9536911315918, "q2": 350.956935546875, "actor_loss": -0.9363575794696808, "bc_loss": 0.03242919390276074, "q_term": 0.9999999915361404}
+{"kind": "episode", "step": 13066, "n_terminations": 54, "episode": 57, "ret": 19.315387057035984, "length": 125, "terminated": true}
+{"kind": "episode", "step": 13256, "n_terminations": 55, "episode": 58, "ret": 83.577403659052, "length": 190, "terminated": true}
+{"kind": "episode", "step": 13441, "n_terminations": 56, "episode": 59, "ret": 81.03131767971358, "length": 185, "terminated": true}
+{"kind": "episode", "step": 13573, "n_terminations": 57, "episode": 60, "ret": 27.661278829405887, "length": 132, "terminated": true}
+{"kind": "episode", "step": 13721, "n_terminations": 58, "episode": 61, "ret": 44.00171393228794, "length": 148, "terminated": true}
+{"kind": "episode", "step": 13878, "n_terminations": 59, "episode": 62, "ret": 50.50940352562002, "length": 157, "terminated": true}
+{"kind": "train", "step": 14000, "n_terminations": 59, "bc_weight": 1.955, "sps": 212.78928163608384, "critic_loss": 291.99074168396, "q1": 348.5074710083008, "q2": 348.51133096313475, "actor_loss": -0.9363724302053451, "bc_loss": 0.03250480696931481, "q_term": 0.9999999737739563}
+{"kind": "episode", "step": 14018, "n_terminations": 60, "episode": 63, "ret": 36.048110299976464, "length": 140, "terminated": true}
+{"kind": "episode", "step": 14162, "n_terminations": 61, "episode": 64, "ret": 36.96714810975283, "length": 144, "terminated": true}
+{"kind": "episode", "step": 14284, "n_terminations": 62, "episode": 65, "ret": 19.463457145157598, "length": 122, "terminated": true}
+{"kind": "episode", "step": 14432, "n_terminations": 63, "episode": 66, "ret": 40.850159107101796, "length": 148, "terminated": true}
+{"kind": "episode", "step": 14594, "n_terminations": 64, "episode": 67, "ret": 49.747219506229584, "length": 162, "terminated": true}
+{"kind": "episode", "step": 14735, "n_terminations": 65, "episode": 68, "ret": 37.19736529392953, "length": 141, "terminated": true}
+{"kind": "train", "step": 15000, "n_terminations": 65, "bc_weight": 1.95, "sps": 208.8404716843501, "critic_loss": 312.70279760742187, "q1": 345.6340913391113, "q2": 345.63975402832034, "actor_loss": -0.9363847287893295, "bc_loss": 0.03257423785701394, "q_term": 0.999985497713089}
+{"kind": "episode", "step": 15241, "n_terminations": 66, "episode": 69, "ret": 1082.3056422522004, "length": 506, "terminated": true}
+{"kind": "episode", "step": 15374, "n_terminations": 67, "episode": 70, "ret": 29.646546339692836, "length": 133, "terminated": true}
+{"kind": "episode", "step": 15584, "n_terminations": 68, "episode": 71, "ret": 104.94691732033844, "length": 210, "terminated": true}
+{"kind": "episode", "step": 15707, "n_terminations": 69, "episode": 72, "ret": 19.83156362524709, "length": 123, "terminated": true}
+{"kind": "train", "step": 16000, "n_terminations": 69, "bc_weight": 1.945, "sps": 205.02184003785345, "critic_loss": 342.5971078948975, "q1": 347.2330324707031, "q2": 347.2382244567871, "actor_loss": -0.9369305670261383, "bc_loss": 0.03234829938039183, "q_term": 0.9999288250207901}
+{"kind": "episode", "step": 16291, "n_terminations": 70, "episode": 73, "ret": 2481.8644702402908, "length": 584, "terminated": true}
+{"kind": "episode", "step": 16420, "n_terminations": 71, "episode": 74, "ret": 25.010062503140656, "length": 129, "terminated": true}
+{"kind": "episode", "step": 16533, "n_terminations": 72, "episode": 75, "ret": 15.000137461489238, "length": 113, "terminated": true}
+{"kind": "train", "step": 17000, "n_terminations": 72, "bc_weight": 1.94, "sps": 203.17093221233475, "critic_loss": 361.78286048889163, "q1": 351.75274447631836, "q2": 351.758293762207, "actor_loss": -0.9367825312614441, "bc_loss": 0.032479310121387245, "q_term": 0.9998733730316162}
+{"kind": "episode", "step": 17079, "n_terminations": 73, "episode": 76, "ret": 1868.9456378431273, "length": 546, "terminated": true}
+{"kind": "train", "step": 18000, "n_terminations": 73, "bc_weight": 1.935, "sps": 206.06567388270042, "critic_loss": 374.27873301696775, "q1": 359.31748699951174, "q2": 359.32382653808594, "actor_loss": -0.9367175494432449, "bc_loss": 0.03257923743501306, "q_term": 0.9998399733304978}
+{"kind": "episode", "step": 18079, "n_terminations": 73, "episode": 77, "ret": 4433.255765724191, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 18235, "n_terminations": 74, "episode": 78, "ret": 50.98581543380387, "length": 156, "terminated": true}
+{"kind": "episode", "step": 18361, "n_terminations": 75, "episode": 79, "ret": 21.962614182664602, "length": 126, "terminated": true}
+{"kind": "episode", "step": 18500, "n_terminations": 76, "episode": 80, "ret": 35.77884843720199, "length": 139, "terminated": true}
+{"kind": "episode", "step": 18681, "n_terminations": 77, "episode": 81, "ret": 78.33814597620558, "length": 181, "terminated": true}
+{"kind": "episode", "step": 18874, "n_terminations": 78, "episode": 82, "ret": 86.75243558493382, "length": 193, "terminated": true}
+{"kind": "train", "step": 19000, "n_terminations": 78, "bc_weight": 1.93, "sps": 204.3349981969742, "critic_loss": 405.4840481262207, "q1": 365.0178927612305, "q2": 365.0256181335449, "actor_loss": -0.9367446540594101, "bc_loss": 0.03266787108033895, "q_term": 0.9998751096725463}
+{"kind": "episode", "step": 19535, "n_terminations": 79, "episode": 83, "ret": 2833.4374262211213, "length": 661, "terminated": true}
+{"kind": "episode", "step": 19669, "n_terminations": 80, "episode": 84, "ret": 28.87225715992644, "length": 134, "terminated": true}
+{"kind": "episode", "step": 19919, "n_terminations": 81, "episode": 85, "ret": 140.7919667142862, "length": 250, "terminated": true}
+{"kind": "train", "step": 20000, "n_terminations": 81, "bc_weight": 1.925, "sps": 208.3573352462005, "critic_loss": 406.9734840698242, "q1": 369.4309555358887, "q2": 369.43554748535155, "actor_loss": -0.9366090980768204, "bc_loss": 0.0328396405801177, "q_term": 0.9999071338176727}
+{"kind": "eval", "step": 20000, "n_terminations": 81, "mean_return": 478.59157627633186, "std_return": 1055.4580624059001, "returns": [58.44919277590944, 1665.9788554473193, 48.05039089407089, 45.00622178946706, 118.23263808498129, 33.8546436328435, 54.27098281654975, 87.97192332863179, 32.761083328451356, 2741.102546371322, 58.30567245265866, 96.9829896259537, 138.39380371154243, 49.591861050837586, 49.61736530123306, 54.340526837629106, 44.879281908063525, 85.63577119489403, 4060.242679658955, 48.16309531532274]}
+{"kind": "episode", "step": 20051, "n_terminations": 82, "episode": 86, "ret": 27.100652897575465, "length": 132, "terminated": true}
+{"kind": "episode", "step": 20180, "n_terminations": 83, "episode": 87, "ret": 28.485744319837515, "length": 129, "terminated": true}
+{"kind": "episode", "step": 20320, "n_terminations": 84, "episode": 88, "ret": 38.14730795459902, "length": 140, "terminated": true}
+{"kind": "episode", "step": 20583, "n_terminations": 85, "episode": 89, "ret": 162.39570402830805, "length": 263, "terminated": true}
+{"kind": "episode", "step": 20725, "n_terminations": 86, "episode": 90, "ret": 39.37761692643289, "length": 142, "terminated": true}
+{"kind": "episode", "step": 20889, "n_terminations": 87, "episode": 91, "ret": 57.41213688557672, "length": 164, "terminated": true}
+{"kind": "train", "step": 21000, "n_terminations": 87, "bc_weight": 1.92, "sps": 161.23129651665312, "critic_loss": 393.0228718109131, "q1": 371.95346966552734, "q2": 371.96308895874023, "actor_loss": -0.9375001742839814, "bc_loss": 0.032479676194489, "q_term": 0.9999421371221542}
+{"kind": "episode", "step": 21185, "n_terminations": 88, "episode": 92, "ret": 1169.429806738232, "length": 296, "terminated": true}
+{"kind": "episode", "step": 21388, "n_terminations": 89, "episode": 93, "ret": 94.51544561220759, "length": 203, "terminated": true}
+{"kind": "episode", "step": 21649, "n_terminations": 90, "episode": 94, "ret": 697.8789726501765, "length": 261, "terminated": true}
+{"kind": "episode", "step": 21820, "n_terminations": 91, "episode": 95, "ret": 77.07811508917467, "length": 171, "terminated": true}
+{"kind": "episode", "step": 21971, "n_terminations": 92, "episode": 96, "ret": 47.09536337237174, "length": 151, "terminated": true}
+{"kind": "train", "step": 22000, "n_terminations": 92, "bc_weight": 1.915, "sps": 209.1776239652904, "critic_loss": 405.9794091796875, "q1": 376.08766998291014, "q2": 376.0916752624512, "actor_loss": -0.9378676645755768, "bc_loss": 0.03237923700362444, "q_term": 0.9999546340703964}
+{"kind": "episode", "step": 22096, "n_terminations": 93, "episode": 97, "ret": 22.697050926193842, "length": 125, "terminated": true}
+{"kind": "episode", "step": 22241, "n_terminations": 94, "episode": 98, "ret": 45.25538007032276, "length": 145, "terminated": true}
+{"kind": "train", "step": 23000, "n_terminations": 94, "bc_weight": 1.91, "sps": 216.6163365426448, "critic_loss": 399.9402608184814, "q1": 379.8342528381348, "q2": 379.8387502441406, "actor_loss": -0.93769648873806, "bc_loss": 0.032550266794860366, "q_term": 0.9999485400915146}
+{"kind": "episode", "step": 23234, "n_terminations": 95, "episode": 99, "ret": 5435.057128668647, "length": 993, "terminated": true}
+{"kind": "episode", "step": 23541, "n_terminations": 96, "episode": 100, "ret": 1248.9491969268577, "length": 307, "terminated": true}
+{"kind": "episode", "step": 23696, "n_terminations": 97, "episode": 101, "ret": 60.767686877072556, "length": 155, "terminated": true}
+{"kind": "train", "step": 24000, "n_terminations": 97, "bc_weight": 1.905, "sps": 215.02241551305556, "critic_loss": 399.74974951171873, "q1": 388.55505084228514, "q2": 388.5632784118652, "actor_loss": -0.9379956583976745, "bc_loss": 0.032474143415689466, "q_term": 0.9999401240348816}
+{"kind": "episode", "step": 24329, "n_terminations": 98, "episode": 102, "ret": 2558.4838627608797, "length": 633, "terminated": true}
+{"kind": "train", "step": 25000, "n_terminations": 98, "bc_weight": 1.9, "sps": 215.94821037268136, "critic_loss": 386.7128789215088, "q1": 395.32463693237304, "q2": 395.3289764404297, "actor_loss": -0.9385077176094055, "bc_loss": 0.0322533271163702, "q_term": 0.999869533777237}
+{"kind": "episode", "step": 25329, "n_terminations": 98, "episode": 103, "ret": 5672.0233855697525, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 25537, "n_terminations": 99, "episode": 104, "ret": 530.4700670455716, "length": 208, "terminated": true}
+{"kind": "train", "step": 26000, "n_terminations": 99, "bc_weight": 1.895, "sps": 208.90717837014105, "critic_loss": 367.93437715148923, "q1": 403.2039916381836, "q2": 403.2100004272461, "actor_loss": -0.9384648070335389, "bc_loss": 0.032334310818463566, "q_term": 0.9998189483880997}
+{"kind": "episode", "step": 26537, "n_terminations": 99, "episode": 105, "ret": 1000.2963234035211, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 26988, "n_terminations": 100, "episode": 106, "ret": 1008.5977893548868, "length": 451, "terminated": true}
+{"kind": "train", "step": 27000, "n_terminations": 100, "bc_weight": 1.89, "sps": 208.065830948199, "critic_loss": 372.0874624633789, "q1": 406.1827357788086, "q2": 406.191139465332, "actor_loss": -0.9389983204603195, "bc_loss": 0.03207022349536419, "q_term": 0.9996909189224243}
+{"kind": "episode", "step": 27391, "n_terminations": 101, "episode": 107, "ret": 1926.0174606897785, "length": 403, "terminated": true}
+{"kind": "episode", "step": 27535, "n_terminations": 102, "episode": 108, "ret": 38.31892599563432, "length": 144, "terminated": true}
+{"kind": "train", "step": 28000, "n_terminations": 102, "bc_weight": 1.885, "sps": 210.38391579555196, "critic_loss": 354.2084439086914, "q1": 409.88892523193357, "q2": 409.8997614440918, "actor_loss": -0.9391549916267395, "bc_loss": 0.03203235688433051, "q_term": 0.9996160994768143}
+{"kind": "episode", "step": 28369, "n_terminations": 103, "episode": 109, "ret": 4720.847960475862, "length": 834, "terminated": true}
+{"kind": "train", "step": 29000, "n_terminations": 103, "bc_weight": 1.88, "sps": 216.5016163662946, "critic_loss": 340.05322076416013, "q1": 415.47698641967776, "q2": 415.48868322753907, "actor_loss": -0.9398760902881622, "bc_loss": 0.031678455721586944, "q_term": 0.9995108675956726}
+{"kind": "episode", "step": 29369, "n_terminations": 103, "episode": 110, "ret": 4075.6040010162124, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 29525, "n_terminations": 104, "episode": 111, "ret": 60.082622033825324, "length": 156, "terminated": true}
+{"kind": "train", "step": 30000, "n_terminations": 104, "bc_weight": 1.875, "sps": 212.69156319706713, "critic_loss": 342.70968704223634, "q1": 420.09003637695315, "q2": 420.0997219238281, "actor_loss": -0.9397704159021377, "bc_loss": 0.03176281397789717, "q_term": 0.9994047544002533}
+{"kind": "episode", "step": 30332, "n_terminations": 105, "episode": 112, "ret": 4456.959616675125, "length": 807, "terminated": true}
+{"kind": "episode", "step": 30511, "n_terminations": 106, "episode": 113, "ret": 609.0437729645224, "length": 179, "terminated": true}
+{"kind": "train", "step": 31000, "n_terminations": 106, "bc_weight": 1.87, "sps": 213.5271942350818, "critic_loss": 341.8800750732422, "q1": 423.92021697998047, "q2": 423.9335440368652, "actor_loss": -0.9402370134592056, "bc_loss": 0.03152649432420731, "q_term": 0.9992704554796219}
+{"kind": "episode", "step": 31047, "n_terminations": 107, "episode": 114, "ret": 2692.890502908856, "length": 536, "terminated": true}
+{"kind": "episode", "step": 31567, "n_terminations": 108, "episode": 115, "ret": 1927.5730254910598, "length": 520, "terminated": true}
+{"kind": "train", "step": 32000, "n_terminations": 108, "bc_weight": 1.865, "sps": 202.70005514163086, "critic_loss": 341.2418999328613, "q1": 427.4445849914551, "q2": 427.460130645752, "actor_loss": -0.9405621966123581, "bc_loss": 0.03134244369715452, "q_term": 0.9990943704843521}
+{"kind": "episode", "step": 32079, "n_terminations": 109, "episode": 116, "ret": 2326.019541783245, "length": 512, "terminated": true}
+{"kind": "train", "step": 33000, "n_terminations": 109, "bc_weight": 1.8599999999999999, "sps": 206.36313017681638, "critic_loss": 346.10492477416994, "q1": 431.04835723876954, "q2": 431.0647997436523, "actor_loss": -0.9404216732978821, "bc_loss": 0.0315097453892231, "q_term": 0.9991084331274033}
+{"kind": "episode", "step": 33079, "n_terminations": 109, "episode": 117, "ret": 5708.453904596358, "length": 1000, "terminated": false}
+{"kind": "train", "step": 34000, "n_terminations": 109, "bc_weight": 1.855, "sps": 209.74409224870726, "critic_loss": 328.6594971008301, "q1": 434.79483493041994, "q2": 434.8101448059082, "actor_loss": -0.9406095864772797, "bc_loss": 0.03148431767895818, "q_term": 0.9990915398597717}
+{"kind": "episode", "step": 34079, "n_terminations": 109, "episode": 118, "ret": 4582.959146772182, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 34320, "n_terminations": 110, "episode": 119, "ret": 967.4201446009594, "length": 241, "terminated": true}
+{"kind": "train", "step": 35000, "n_terminations": 110, "bc_weight": 1.85, "sps": 212.78460732138055, "critic_loss": 327.47950495910646, "q1": 437.57251080322266, "q2": 437.5907333068848, "actor_loss": -0.941216436624527, "bc_loss": 0.031195985421538352, "q_term": 0.9990063898563385}
+{"kind": "episode", "step": 35320, "n_terminations": 110, "episode": 120, "ret": 4654.941508495811, "length": 1000, "terminated": false}
+{"kind": "train", "step": 36000, "n_terminations": 110, "bc_weight": 1.845, "sps": 208.46943875138143, "critic_loss": 335.8722923736572, "q1": 440.83570404052733, "q2": 440.852787109375, "actor_loss": -0.9416649463176727, "bc_loss": 0.031001414965838196, "q_term": 0.9989401768445969}
+{"kind": "episode", "step": 36320, "n_terminations": 110, "episode": 121, "ret": 4813.212272714427, "length": 1000, "terminated": false}
+{"kind": "train", "step": 37000, "n_terminations": 110, "bc_weight": 1.84, "sps": 207.84588606222783, "critic_loss": 328.8933454437256, "q1": 443.78751351928713, "q2": 443.8053634643555, "actor_loss": -0.9418688359260559, "bc_loss": 0.03098616421967745, "q_term": 0.9989602919816971}
+{"kind": "episode", "step": 37320, "n_terminations": 110, "episode": 122, "ret": 4947.44733906574, "length": 1000, "terminated": false}
+{"kind": "train", "step": 38000, "n_terminations": 110, "bc_weight": 1.835, "sps": 212.17862567083222, "critic_loss": 333.08558717346193, "q1": 446.13378918457033, "q2": 446.14987747192384, "actor_loss": -0.9417799956798554, "bc_loss": 0.03115568682923913, "q_term": 0.999028644323349}
+{"kind": "episode", "step": 38320, "n_terminations": 110, "episode": 123, "ret": 5542.207669455244, "length": 1000, "terminated": false}
+{"kind": "train", "step": 39000, "n_terminations": 110, "bc_weight": 1.83, "sps": 205.5634050732253, "critic_loss": 334.74915562438963, "q1": 449.1953818054199, "q2": 449.20892752075196, "actor_loss": -0.9414191654920578, "bc_loss": 0.031286221370100974, "q_term": 0.9987504885196686}
+{"kind": "episode", "step": 39002, "n_terminations": 111, "episode": 124, "ret": 3105.4809476522883, "length": 682, "terminated": true}
+{"kind": "episode", "step": 39574, "n_terminations": 112, "episode": 125, "ret": 2781.639448508591, "length": 572, "terminated": true}
+{"kind": "train", "step": 40000, "n_terminations": 112, "bc_weight": 1.825, "sps": 205.37904254372643, "critic_loss": 332.38893673706053, "q1": 452.46025979614257, "q2": 452.47050250244143, "actor_loss": -0.9418624660968781, "bc_loss": 0.031191955864429473, "q_term": 0.9988655452728271}
+{"kind": "eval", "step": 40000, "n_terminations": 112, "mean_return": 3078.098326597282, "std_return": 1395.2602774803179, "returns": [4879.803289078356, 2547.1596893518526, 2445.2366570758095, 3630.1220608883314, 2358.1300849220065, 24.720457610229392, 4038.786193221599, 2688.988815052233, 25.26709838253173, 2175.770128228477, 5527.80675954429, 2917.3076629531333, 3507.8134308612584, 4813.330213153922, 2726.1376823839378, 2318.0800160731355, 4559.023036585538, 3734.658435131939, 4023.609513896086, 2620.2153075509646]}
+{"kind": "episode", "step": 40574, "n_terminations": 112, "episode": 126, "ret": 4768.400339262177, "length": 1000, "terminated": false}
+{"kind": "train", "step": 41000, "n_terminations": 112, "bc_weight": 1.82, "sps": 131.70821240413653, "critic_loss": 327.36136311340334, "q1": 455.6239141540527, "q2": 455.63323416137695, "actor_loss": -0.9420263648033143, "bc_loss": 0.031205006409436464, "q_term": 0.99889695084095}
+{"kind": "episode", "step": 41467, "n_terminations": 113, "episode": 127, "ret": 4317.125780034813, "length": 893, "terminated": true}
+{"kind": "train", "step": 42000, "n_terminations": 113, "bc_weight": 1.815, "sps": 186.46648416741326, "critic_loss": 316.29233268737795, "q1": 457.9409268798828, "q2": 457.9515421447754, "actor_loss": -0.9426110802888871, "bc_loss": 0.030970396302640438, "q_term": 0.9988997877836228}
+{"kind": "episode", "step": 42412, "n_terminations": 114, "episode": 128, "ret": 4450.847104390707, "length": 945, "terminated": true}
+{"kind": "episode", "step": 42592, "n_terminations": 115, "episode": 129, "ret": 84.37778909663623, "length": 180, "terminated": true}
+{"kind": "episode", "step": 42759, "n_terminations": 116, "episode": 130, "ret": 332.1013496353878, "length": 167, "terminated": true}
+{"kind": "train", "step": 43000, "n_terminations": 116, "bc_weight": 1.81, "sps": 143.90241090773952, "critic_loss": 308.6526905517578, "q1": 460.07108499145505, "q2": 460.07750830078123, "actor_loss": -0.942739220738411, "bc_loss": 0.03091207145899534, "q_term": 0.998767273068428}
+{"kind": "episode", "step": 43759, "n_terminations": 116, "episode": 131, "ret": 4649.7556300419155, "length": 1000, "terminated": false}
+{"kind": "train", "step": 44000, "n_terminations": 116, "bc_weight": 1.805, "sps": 203.88040777403717, "critic_loss": 299.9766085205078, "q1": 461.2261790466309, "q2": 461.2357411193848, "actor_loss": -0.9421412383317948, "bc_loss": 0.031174024406820537, "q_term": 0.9984881460666657}
+{"kind": "episode", "step": 44401, "n_terminations": 117, "episode": 132, "ret": 2956.1465507273706, "length": 642, "terminated": true}
+{"kind": "train", "step": 45000, "n_terminations": 117, "bc_weight": 1.8, "sps": 198.3960506059628, "critic_loss": 296.1941641845703, "q1": 463.38209957885744, "q2": 463.3877434082031, "actor_loss": -0.9429188903570175, "bc_loss": 0.030938590183854104, "q_term": 0.998685858130455}
+{"kind": "episode", "step": 45401, "n_terminations": 117, "episode": 133, "ret": 4660.8825386752915, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 45702, "n_terminations": 118, "episode": 134, "ret": 1369.4165891292362, "length": 301, "terminated": true}
+{"kind": "train", "step": 46000, "n_terminations": 118, "bc_weight": 1.795, "sps": 150.0131099952385, "critic_loss": 286.9259895172119, "q1": 465.1123130493164, "q2": 465.12021069335935, "actor_loss": -0.9430094355344772, "bc_loss": 0.03085955337435007, "q_term": 0.9984791224002838}
+{"kind": "episode", "step": 46702, "n_terminations": 118, "episode": 135, "ret": 4376.834785960955, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 46783, "n_terminations": 119, "episode": 136, "ret": 13.36038620787718, "length": 81, "terminated": true}
+{"kind": "train", "step": 47000, "n_terminations": 119, "bc_weight": 1.79, "sps": 195.74979314517483, "critic_loss": 275.3305180053711, "q1": 466.8735739135742, "q2": 466.87965298461916, "actor_loss": -0.9440037407875062, "bc_loss": 0.030345658764243125, "q_term": 0.9983984719514847}
+{"kind": "episode", "step": 47783, "n_terminations": 119, "episode": 137, "ret": 4760.559505574123, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 47881, "n_terminations": 120, "episode": 138, "ret": 46.705671147002874, "length": 98, "terminated": true}
+{"kind": "train", "step": 48000, "n_terminations": 120, "bc_weight": 1.785, "sps": 158.93838972900429, "critic_loss": 276.7926283416748, "q1": 468.04235330200197, "q2": 468.0472987976074, "actor_loss": -0.9444345519542694, "bc_loss": 0.03024915735796094, "q_term": 0.9985050197839737}
+{"kind": "episode", "step": 48059, "n_terminations": 121, "episode": 139, "ret": 91.25497126625572, "length": 178, "terminated": true}
+{"kind": "episode", "step": 48804, "n_terminations": 122, "episode": 140, "ret": 3400.0958817100163, "length": 745, "terminated": true}
+{"kind": "train", "step": 49000, "n_terminations": 122, "bc_weight": 1.78, "sps": 193.32614965641233, "critic_loss": 268.27211457824706, "q1": 467.39161282348635, "q2": 467.39815814208987, "actor_loss": -0.944231298327446, "bc_loss": 0.03029811169952154, "q_term": 0.9982374427318573}
+{"kind": "episode", "step": 49618, "n_terminations": 123, "episode": 141, "ret": 3791.396390457278, "length": 814, "terminated": true}
+{"kind": "train", "step": 50000, "n_terminations": 123, "bc_weight": 1.775, "sps": 197.79666524091104, "critic_loss": 257.5367005462646, "q1": 468.4627597351074, "q2": 468.46570956420896, "actor_loss": -0.9446528590917588, "bc_loss": 0.0301575626693666, "q_term": 0.9982575622797012}
+{"kind": "episode", "step": 50618, "n_terminations": 123, "episode": 142, "ret": 4446.938259607921, "length": 1000, "terminated": false}
+{"kind": "train", "step": 51000, "n_terminations": 123, "bc_weight": 1.77, "sps": 157.08503661868443, "critic_loss": 246.34258628082276, "q1": 468.1937822265625, "q2": 468.1996741333008, "actor_loss": -0.9445170884132386, "bc_loss": 0.030257484972476958, "q_term": 0.9981480851173401}
+{"kind": "episode", "step": 51618, "n_terminations": 123, "episode": 143, "ret": 5099.072443739143, "length": 1000, "terminated": false}
+{"kind": "train", "step": 52000, "n_terminations": 123, "bc_weight": 1.7650000000000001, "sps": 159.61245829170954, "critic_loss": 242.7464797744751, "q1": 468.61112896728514, "q2": 468.6159229431152, "actor_loss": -0.9454766445159912, "bc_loss": 0.029833818644285203, "q_term": 0.9982077918052673}
+{"kind": "episode", "step": 52618, "n_terminations": 123, "episode": 144, "ret": 4952.753708339576, "length": 1000, "terminated": false}
+{"kind": "train", "step": 53000, "n_terminations": 123, "bc_weight": 1.76, "sps": 205.38076224135358, "critic_loss": 235.8616794281006, "q1": 468.7445997009277, "q2": 468.7468807678223, "actor_loss": -0.9456808930635452, "bc_loss": 0.02990686457976699, "q_term": 0.9983916454315186}
+{"kind": "episode", "step": 53366, "n_terminations": 124, "episode": 145, "ret": 3998.5921544181574, "length": 748, "terminated": true}
+{"kind": "train", "step": 54000, "n_terminations": 124, "bc_weight": 1.755, "sps": 212.55967355146572, "critic_loss": 226.13178024291992, "q1": 468.32916961669923, "q2": 468.32769171142576, "actor_loss": -0.9455587918758392, "bc_loss": 0.029977150727063417, "q_term": 0.9982435274124145}
+{"kind": "episode", "step": 54241, "n_terminations": 125, "episode": 146, "ret": 3948.807147081011, "length": 875, "terminated": true}
+{"kind": "train", "step": 55000, "n_terminations": 125, "bc_weight": 1.75, "sps": 211.1151680136489, "critic_loss": 225.82085319519044, "q1": 468.17102560424803, "q2": 468.1715288696289, "actor_loss": -0.9461778523921966, "bc_loss": 0.02978048584610224, "q_term": 0.9983679810762406}
+{"kind": "episode", "step": 55185, "n_terminations": 126, "episode": 147, "ret": 4928.423883477255, "length": 944, "terminated": true}
+{"kind": "train", "step": 56000, "n_terminations": 126, "bc_weight": 1.745, "sps": 211.29002910291567, "critic_loss": 226.39702383422852, "q1": 467.6096535949707, "q2": 467.6085346069336, "actor_loss": -0.9459761316776276, "bc_loss": 0.029913755368441344, "q_term": 0.9982502415180207}
+{"kind": "episode", "step": 56185, "n_terminations": 126, "episode": 148, "ret": 5654.6999238867065, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 56844, "n_terminations": 127, "episode": 149, "ret": 3460.731366464771, "length": 659, "terminated": true}
+{"kind": "train", "step": 57000, "n_terminations": 127, "bc_weight": 1.74, "sps": 205.63572648547685, "critic_loss": 221.83709526062012, "q1": 467.8426369018555, "q2": 467.84210012817385, "actor_loss": -0.9468157488107681, "bc_loss": 0.029538416776806117, "q_term": 0.9982862932682037}
+{"kind": "episode", "step": 57534, "n_terminations": 128, "episode": 150, "ret": 3331.956644376479, "length": 690, "terminated": true}
+{"kind": "train", "step": 58000, "n_terminations": 128, "bc_weight": 1.7349999999999999, "sps": 191.89898188818114, "critic_loss": 227.85141986083985, "q1": 467.43447219848633, "q2": 467.4348619995117, "actor_loss": -0.9471382106542587, "bc_loss": 0.02948945637792349, "q_term": 0.9983757201433182}
+{"kind": "episode", "step": 58486, "n_terminations": 129, "episode": 151, "ret": 4932.499977946171, "length": 952, "terminated": true}
+{"kind": "train", "step": 59000, "n_terminations": 129, "bc_weight": 1.73, "sps": 183.8306576895669, "critic_loss": 219.1374416885376, "q1": 467.61516015625, "q2": 467.612917388916, "actor_loss": -0.9468113890886307, "bc_loss": 0.02977657011896372, "q_term": 0.9983994252681733}
+{"kind": "episode", "step": 59486, "n_terminations": 129, "episode": 152, "ret": 5750.20168625418, "length": 1000, "terminated": false}
+{"kind": "train", "step": 60000, "n_terminations": 129, "bc_weight": 1.725, "sps": 141.01645388756606, "critic_loss": 228.43440970611573, "q1": 467.9726450805664, "q2": 467.9711015625, "actor_loss": -0.946886006116867, "bc_loss": 0.029860280863940717, "q_term": 0.9984695805311203}
+{"kind": "eval", "step": 60000, "n_terminations": 129, "mean_return": 2556.8866603626097, "std_return": 1719.7196297911973, "returns": [1329.0893619615274, 1501.8957594622318, 1586.1648268489907, 1407.6602649069146, 1460.5804213457345, 1639.0012065475348, 1290.9027520156326, 1310.6236076821071, 1415.223063356701, 3281.4610300452487, 5856.281515139911, 1367.7583473508903, 5821.656507672189, 5744.632288179411, 1364.1896002858407, 1491.0380319205356, 1951.0395215572785, 4749.915119711646, 4915.682992156538, 1652.9369891053366]}
+{"kind": "episode", "step": 60486, "n_terminations": 129, "episode": 153, "ret": 5264.157657064026, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 60953, "n_terminations": 130, "episode": 154, "ret": 1989.2408615765803, "length": 467, "terminated": true}
+{"kind": "train", "step": 61000, "n_terminations": 130, "bc_weight": 1.72, "sps": 136.8571305325967, "critic_loss": 221.56712062835695, "q1": 468.0103483886719, "q2": 468.0073118591309, "actor_loss": -0.9474247417449951, "bc_loss": 0.02969142773374915, "q_term": 0.9985678452253341}
+{"kind": "episode", "step": 61565, "n_terminations": 131, "episode": 155, "ret": 2994.6049371212453, "length": 612, "terminated": true}
+{"kind": "train", "step": 62000, "n_terminations": 131, "bc_weight": 1.715, "sps": 197.5153298742558, "critic_loss": 214.19259774780272, "q1": 467.7608369750977, "q2": 467.76268658447265, "actor_loss": -0.9480904506444932, "bc_loss": 0.029390486422926188, "q_term": 0.9985686542987824}
+{"kind": "episode", "step": 62195, "n_terminations": 132, "episode": 156, "ret": 3108.2253234294753, "length": 630, "terminated": true}
+{"kind": "train", "step": 63000, "n_terminations": 132, "bc_weight": 1.71, "sps": 159.1048108722693, "critic_loss": 225.29305332183839, "q1": 467.56893017578125, "q2": 467.5665238342285, "actor_loss": -0.948139493227005, "bc_loss": 0.029414093937724827, "q_term": 0.998510823726654}
+{"kind": "episode", "step": 63195, "n_terminations": 132, "episode": 157, "ret": 4732.604932538094, "length": 1000, "terminated": false}
+{"kind": "train", "step": 64000, "n_terminations": 132, "bc_weight": 1.705, "sps": 155.98032797005425, "critic_loss": 209.53754098510743, "q1": 467.57404425048827, "q2": 467.576309967041, "actor_loss": -0.9477414289712905, "bc_loss": 0.02974752062186599, "q_term": 0.9985353472232819}
+{"kind": "episode", "step": 64195, "n_terminations": 132, "episode": 158, "ret": 5259.0819349615585, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 64747, "n_terminations": 133, "episode": 159, "ret": 2603.597127528262, "length": 552, "terminated": true}
+{"kind": "train", "step": 65000, "n_terminations": 133, "bc_weight": 1.7, "sps": 179.8136315776838, "critic_loss": 213.0591386642456, "q1": 468.1253216247559, "q2": 468.1258836975098, "actor_loss": -0.9482290569543839, "bc_loss": 0.02965911165252328, "q_term": 0.9987234854698182}
+{"kind": "episode", "step": 65747, "n_terminations": 133, "episode": 160, "ret": 5710.094710718699, "length": 1000, "terminated": false}
+{"kind": "train", "step": 66000, "n_terminations": 133, "bc_weight": 1.695, "sps": 194.50635879323906, "critic_loss": 204.65538751220703, "q1": 468.5345418395996, "q2": 468.5351875305176, "actor_loss": -0.9482543127536773, "bc_loss": 0.02971118250489235, "q_term": 0.9986886819601059}
+{"kind": "episode", "step": 66439, "n_terminations": 134, "episode": 161, "ret": 3458.3338251773816, "length": 692, "terminated": true}
+{"kind": "episode", "step": 66762, "n_terminations": 135, "episode": 162, "ret": 1338.2194892758284, "length": 323, "terminated": true}
+{"kind": "episode", "step": 66928, "n_terminations": 136, "episode": 163, "ret": 80.85418268391585, "length": 166, "terminated": true}
+{"kind": "train", "step": 67000, "n_terminations": 136, "bc_weight": 1.69, "sps": 186.06731839333776, "critic_loss": 208.6310192489624, "q1": 468.45348547363284, "q2": 468.45602075195313, "actor_loss": -0.9487669378519058, "bc_loss": 0.02951043502986431, "q_term": 0.9987132462263107}
+{"kind": "episode", "step": 67238, "n_terminations": 137, "episode": 164, "ret": 1435.4001213678578, "length": 310, "terminated": true}
+{"kind": "train", "step": 68000, "n_terminations": 137, "bc_weight": 1.685, "sps": 205.39004508312823, "critic_loss": 197.37634800720215, "q1": 467.63856765747073, "q2": 467.64036724853514, "actor_loss": -0.9484599019289017, "bc_loss": 0.029734725207090376, "q_term": 0.9986371777057648}
+{"kind": "episode", "step": 68238, "n_terminations": 137, "episode": 165, "ret": 5201.162574568375, "length": 1000, "terminated": false}
+{"kind": "train", "step": 69000, "n_terminations": 137, "bc_weight": 1.68, "sps": 160.5404731130082, "critic_loss": 196.0555148162842, "q1": 468.059174407959, "q2": 468.0618656311035, "actor_loss": -0.9491401462554931, "bc_loss": 0.02947486486285925, "q_term": 0.9987319400310516}
+{"kind": "episode", "step": 69238, "n_terminations": 137, "episode": 166, "ret": 4817.489373382892, "length": 1000, "terminated": false}
+{"kind": "train", "step": 70000, "n_terminations": 137, "bc_weight": 1.675, "sps": 205.66703517985147, "critic_loss": 198.40203861999512, "q1": 467.64482876586914, "q2": 467.6492401123047, "actor_loss": -0.9488631658554078, "bc_loss": 0.02972322179749608, "q_term": 0.9987238742113114}
+{"kind": "episode", "step": 70134, "n_terminations": 138, "episode": 167, "ret": 4689.72977056397, "length": 896, "terminated": true}
+{"kind": "train", "step": 71000, "n_terminations": 138, "bc_weight": 1.67, "sps": 209.55152977766716, "critic_loss": 194.99311750793456, "q1": 467.9283714904785, "q2": 467.93144375610353, "actor_loss": -0.9496777777671814, "bc_loss": 0.0293336869366467, "q_term": 0.9987379673719406}
+{"kind": "episode", "step": 71134, "n_terminations": 138, "episode": 168, "ret": 5756.4686824479595, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 71609, "n_terminations": 139, "episode": 169, "ret": 2431.331444008569, "length": 475, "terminated": true}
+{"kind": "train", "step": 72000, "n_terminations": 139, "bc_weight": 1.665, "sps": 210.05442739752564, "critic_loss": 191.3110891342163, "q1": 467.9616559753418, "q2": 467.96393682861327, "actor_loss": -0.9494003258943557, "bc_loss": 0.029622123770415783, "q_term": 0.9987949891090393}
+{"kind": "episode", "step": 72609, "n_terminations": 139, "episode": 170, "ret": 4535.699726534942, "length": 1000, "terminated": false}
+{"kind": "train", "step": 73000, "n_terminations": 139, "bc_weight": 1.66, "sps": 218.29222912048763, "critic_loss": 188.08881551361085, "q1": 467.8159153442383, "q2": 467.82139654541015, "actor_loss": -0.9503080229759217, "bc_loss": 0.029229036543518303, "q_term": 0.998901144862175}
+{"kind": "episode", "step": 73441, "n_terminations": 140, "episode": 171, "ret": 4128.147902306001, "length": 832, "terminated": true}
+{"kind": "episode", "step": 73809, "n_terminations": 141, "episode": 172, "ret": 1686.175789384808, "length": 368, "terminated": true}
+{"kind": "train", "step": 74000, "n_terminations": 141, "bc_weight": 1.655, "sps": 215.64020576774664, "critic_loss": 191.8744054260254, "q1": 468.54836984252927, "q2": 468.54856311035155, "actor_loss": -0.9501335010528564, "bc_loss": 0.029380655307322742, "q_term": 0.998831842660904}
+{"kind": "episode", "step": 74246, "n_terminations": 142, "episode": 173, "ret": 2000.1309630498795, "length": 437, "terminated": true}
+{"kind": "episode", "step": 74913, "n_terminations": 143, "episode": 174, "ret": 3699.132897274012, "length": 667, "terminated": true}
+{"kind": "train", "step": 75000, "n_terminations": 143, "bc_weight": 1.65, "sps": 210.3095347451899, "critic_loss": 183.8078675765991, "q1": 467.726999206543, "q2": 467.729986328125, "actor_loss": -0.9498492040634156, "bc_loss": 0.029671267677098514, "q_term": 0.9988807687759399}
+{"kind": "episode", "step": 75572, "n_terminations": 144, "episode": 175, "ret": 3662.0970845726442, "length": 659, "terminated": true}
+{"kind": "episode", "step": 75947, "n_terminations": 145, "episode": 176, "ret": 1835.8481293747484, "length": 375, "terminated": true}
+{"kind": "train", "step": 76000, "n_terminations": 145, "bc_weight": 1.645, "sps": 211.62271424048518, "critic_loss": 181.43882893371583, "q1": 468.2167961730957, "q2": 468.2202637939453, "actor_loss": -0.9503635075092316, "bc_loss": 0.029521013274788857, "q_term": 0.9989994056224824}
+{"kind": "episode", "step": 76764, "n_terminations": 146, "episode": 177, "ret": 4282.107274665688, "length": 817, "terminated": true}
+{"kind": "train", "step": 77000, "n_terminations": 146, "bc_weight": 1.6400000000000001, "sps": 200.07955853646448, "critic_loss": 180.39312596130372, "q1": 468.0003472595215, "q2": 468.0036117553711, "actor_loss": -0.9506859679222107, "bc_loss": 0.029373201545327902, "q_term": 0.9989311530590057}
+{"kind": "episode", "step": 77165, "n_terminations": 147, "episode": 178, "ret": 1711.6074998547422, "length": 401, "terminated": true}
+{"kind": "episode", "step": 77746, "n_terminations": 148, "episode": 179, "ret": 2799.0137098857845, "length": 581, "terminated": true}
+{"kind": "train", "step": 78000, "n_terminations": 148, "bc_weight": 1.635, "sps": 169.5287696429851, "critic_loss": 185.5784569091797, "q1": 467.60457864379885, "q2": 467.60712744140625, "actor_loss": -0.9508753080368042, "bc_loss": 0.02925565155223012, "q_term": 0.9987812718153}
+{"kind": "episode", "step": 78186, "n_terminations": 149, "episode": 180, "ret": 2176.829984875809, "length": 440, "terminated": true}
+{"kind": "episode", "step": 78781, "n_terminations": 150, "episode": 181, "ret": 2930.6210414127186, "length": 595, "terminated": true}
+{"kind": "train", "step": 79000, "n_terminations": 150, "bc_weight": 1.63, "sps": 208.5097322594021, "critic_loss": 180.23034340667724, "q1": 467.5157837219238, "q2": 467.51784197998046, "actor_loss": -0.9508325521945953, "bc_loss": 0.029366819839924573, "q_term": 0.9987738000154496}
+{"kind": "episode", "step": 79781, "n_terminations": 150, "episode": 182, "ret": 5523.953863927505, "length": 1000, "terminated": false}
+{"kind": "train", "step": 80000, "n_terminations": 150, "bc_weight": 1.625, "sps": 211.34745754939976, "critic_loss": 178.10044139099122, "q1": 467.84410482788087, "q2": 467.8461643066406, "actor_loss": -0.9508163160085679, "bc_loss": 0.029483969673514365, "q_term": 0.998801436305046}
+{"kind": "eval", "step": 80000, "n_terminations": 150, "mean_return": 3117.4106190326224, "std_return": 956.4942891610265, "returns": [2308.1034802343784, 1944.666667500317, 3342.81923238659, 2523.3630516650965, 3425.0905692060346, 2618.2498888197483, 3150.0744025081567, 2179.854772920029, 3352.3149023445703, 3020.940717595806, 2793.9217830226207, 4273.544307722037, 5755.44526630922, 3014.92980587353, 2672.552160725949, 3526.513050385004, 2678.5070112486105, 5133.679959582056, 1956.9069732982248, 2676.7343773044713]}
+{"kind": "episode", "step": 80161, "n_terminations": 151, "episode": 183, "ret": 1794.4774549756453, "length": 380, "terminated": true}
+{"kind": "train", "step": 81000, "n_terminations": 151, "bc_weight": 1.62, "sps": 132.46589305749328, "critic_loss": 174.49247539520263, "q1": 468.1134217224121, "q2": 468.1146412658691, "actor_loss": -0.9515283687114715, "bc_loss": 0.029229741487652065, "q_term": 0.9989534496068955}
+{"kind": "episode", "step": 81161, "n_terminations": 151, "episode": 184, "ret": 4580.7852663655685, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 81932, "n_terminations": 152, "episode": 185, "ret": 3886.426142237101, "length": 771, "terminated": true}
+{"kind": "train", "step": 82000, "n_terminations": 152, "bc_weight": 1.615, "sps": 131.40889133209694, "critic_loss": 163.43824884796143, "q1": 467.7476614990234, "q2": 467.75176165771484, "actor_loss": -0.9514915959835053, "bc_loss": 0.029306295111775398, "q_term": 0.9988944116830826}
+{"kind": "episode", "step": 82932, "n_terminations": 152, "episode": 186, "ret": 4889.393703257546, "length": 1000, "terminated": false}
+{"kind": "train", "step": 83000, "n_terminations": 152, "bc_weight": 1.6099999999999999, "sps": 201.7223939297984, "critic_loss": 168.93497930908202, "q1": 467.5991432495117, "q2": 467.6023437805176, "actor_loss": -0.951893689751625, "bc_loss": 0.02911588990315795, "q_term": 0.9988423932790756}
+{"kind": "episode", "step": 83545, "n_terminations": 153, "episode": 187, "ret": 3096.8070810183444, "length": 613, "terminated": true}
+{"kind": "train", "step": 84000, "n_terminations": 153, "bc_weight": 1.605, "sps": 211.6485032529642, "critic_loss": 165.75041933441162, "q1": 467.3983043823242, "q2": 467.4000493469238, "actor_loss": -0.9516864930391311, "bc_loss": 0.029304970286786556, "q_term": 0.9987944194078445}
+{"kind": "episode", "step": 84545, "n_terminations": 153, "episode": 188, "ret": 5561.36274622181, "length": 1000, "terminated": false}
+{"kind": "train", "step": 85000, "n_terminations": 153, "bc_weight": 1.6, "sps": 206.62890797886448, "critic_loss": 157.30148519134522, "q1": 467.14042361450197, "q2": 467.143170715332, "actor_loss": -0.9517860690355301, "bc_loss": 0.029328130528330804, "q_term": 0.9987843332290649}
+{"kind": "episode", "step": 85020, "n_terminations": 154, "episode": 189, "ret": 2443.6210816424914, "length": 475, "terminated": true}
+{"kind": "episode", "step": 85649, "n_terminations": 155, "episode": 190, "ret": 2992.078638354244, "length": 629, "terminated": true}
+{"kind": "train", "step": 86000, "n_terminations": 155, "bc_weight": 1.595, "sps": 210.35184036244897, "critic_loss": 156.14798476409914, "q1": 466.99980966186524, "q2": 467.00074212646484, "actor_loss": -0.9524581487178803, "bc_loss": 0.028984966453164816, "q_term": 0.9987614479064941}
+{"kind": "episode", "step": 86649, "n_terminations": 155, "episode": 191, "ret": 5362.076858707142, "length": 1000, "terminated": false}
+{"kind": "train", "step": 87000, "n_terminations": 155, "bc_weight": 1.59, "sps": 203.3016529204027, "critic_loss": 150.72234439086915, "q1": 466.20627557373047, "q2": 466.2077297668457, "actor_loss": -0.9526661834716796, "bc_loss": 0.02894477653875947, "q_term": 0.9987606776952743}
+{"kind": "episode", "step": 87413, "n_terminations": 156, "episode": 192, "ret": 4125.902801337538, "length": 764, "terminated": true}
+{"kind": "train", "step": 88000, "n_terminations": 156, "bc_weight": 1.585, "sps": 194.92471241742615, "critic_loss": 151.39579293060302, "q1": 465.89650637817385, "q2": 465.89863583374023, "actor_loss": -0.952576864361763, "bc_loss": 0.029121317569166423, "q_term": 0.9988068633079529}
+{"kind": "episode", "step": 88413, "n_terminations": 156, "episode": 193, "ret": 4987.116738563799, "length": 1000, "terminated": false}
+{"kind": "train", "step": 89000, "n_terminations": 156, "bc_weight": 1.58, "sps": 208.53126375005903, "critic_loss": 148.61032204437257, "q1": 465.36487854003906, "q2": 465.3648878173828, "actor_loss": -0.9528524459600448, "bc_loss": 0.02903570769354701, "q_term": 0.9988011642694473}
+{"kind": "episode", "step": 89083, "n_terminations": 157, "episode": 194, "ret": 3476.523357354147, "length": 670, "terminated": true}
+{"kind": "train", "step": 90000, "n_terminations": 157, "bc_weight": 1.575, "sps": 179.7433550346776, "critic_loss": 151.65886056518553, "q1": 464.45900527954103, "q2": 464.4590964050293, "actor_loss": -0.9532881058454513, "bc_loss": 0.028827788334339858, "q_term": 0.9987639845609665}
+{"kind": "episode", "step": 90083, "n_terminations": 157, "episode": 195, "ret": 5704.939833722601, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 90675, "n_terminations": 158, "episode": 196, "ret": 2527.413567637746, "length": 592, "terminated": true}
+{"kind": "episode", "step": 90804, "n_terminations": 159, "episode": 197, "ret": 40.21127714622354, "length": 129, "terminated": true}
+{"kind": "train", "step": 91000, "n_terminations": 159, "bc_weight": 1.57, "sps": 202.86218080965162, "critic_loss": 144.69351626586914, "q1": 464.34487326049805, "q2": 464.3421504821777, "actor_loss": -0.9533152196407318, "bc_loss": 0.028941967085003854, "q_term": 0.9988262298107147}
+{"kind": "episode", "step": 91490, "n_terminations": 160, "episode": 198, "ret": 3214.4766499925454, "length": 686, "terminated": true}
+{"kind": "train", "step": 92000, "n_terminations": 160, "bc_weight": 1.565, "sps": 211.4421537910887, "critic_loss": 143.03753289031982, "q1": 463.36677407836913, "q2": 463.3674300231934, "actor_loss": -0.953504132270813, "bc_loss": 0.028949658781290053, "q_term": 0.9988827801942826}
+{"kind": "episode", "step": 92282, "n_terminations": 161, "episode": 199, "ret": 4550.630283789413, "length": 792, "terminated": true}
+{"kind": "episode", "step": 92693, "n_terminations": 162, "episode": 200, "ret": 2029.2515368127429, "length": 411, "terminated": true}
+{"kind": "train", "step": 93000, "n_terminations": 162, "bc_weight": 1.56, "sps": 132.9865575998053, "critic_loss": 141.60823922729492, "q1": 462.68025775146486, "q2": 462.67702145385744, "actor_loss": -0.9535669596195221, "bc_loss": 0.029015575487166642, "q_term": 0.9989036619663239}
+{"kind": "episode", "step": 93260, "n_terminations": 163, "episode": 201, "ret": 2758.599247446457, "length": 567, "terminated": true}
+{"kind": "episode", "step": 93926, "n_terminations": 164, "episode": 202, "ret": 3628.952541004696, "length": 666, "terminated": true}
+{"kind": "train", "step": 94000, "n_terminations": 164, "bc_weight": 1.555, "sps": 174.07868250997123, "critic_loss": 139.97743923187255, "q1": 461.79327697753905, "q2": 461.79316885375977, "actor_loss": -0.9540989354848862, "bc_loss": 0.028779400065541267, "q_term": 0.9989224389791489}
+{"kind": "episode", "step": 94431, "n_terminations": 165, "episode": 203, "ret": 2636.0701028950334, "length": 505, "terminated": true}
+{"kind": "episode", "step": 94985, "n_terminations": 166, "episode": 204, "ret": 2869.063453821244, "length": 554, "terminated": true}
+{"kind": "train", "step": 95000, "n_terminations": 166, "bc_weight": 1.55, "sps": 185.23808081112324, "critic_loss": 139.78084896087645, "q1": 460.857422088623, "q2": 460.85646319580076, "actor_loss": -0.9542925226688385, "bc_loss": 0.02872743807733059, "q_term": 0.9988918505907058}
+{"kind": "episode", "step": 95982, "n_terminations": 167, "episode": 205, "ret": 5181.283389303965, "length": 997, "terminated": true}
+{"kind": "train", "step": 96000, "n_terminations": 167, "bc_weight": 1.545, "sps": 204.7122276332594, "critic_loss": 142.16880194091797, "q1": 460.90410818481445, "q2": 460.9025745849609, "actor_loss": -0.9546808321475982, "bc_loss": 0.028682631440460682, "q_term": 0.9990671128034592}
+{"kind": "episode", "step": 96649, "n_terminations": 168, "episode": 206, "ret": 3700.599383577223, "length": 667, "terminated": true}
+{"kind": "train", "step": 97000, "n_terminations": 168, "bc_weight": 1.54, "sps": 204.57737227071303, "critic_loss": 141.91941680145263, "q1": 460.146731842041, "q2": 460.1479378051758, "actor_loss": -0.9545555974245071, "bc_loss": 0.02888853931799531, "q_term": 0.9991159561872482}
+{"kind": "episode", "step": 97134, "n_terminations": 169, "episode": 207, "ret": 2497.175769955685, "length": 485, "terminated": true}
+{"kind": "episode", "step": 97480, "n_terminations": 170, "episode": 208, "ret": 1474.2014075040504, "length": 346, "terminated": true}
+{"kind": "episode", "step": 97937, "n_terminations": 171, "episode": 209, "ret": 2112.877249602918, "length": 457, "terminated": true}
+{"kind": "train", "step": 98000, "n_terminations": 171, "bc_weight": 1.535, "sps": 204.44007366718049, "critic_loss": 140.3306610031128, "q1": 459.4441032714844, "q2": 459.4430701599121, "actor_loss": -0.954989300608635, "bc_loss": 0.028721173983067273, "q_term": 0.9991480903625488}
+{"kind": "episode", "step": 98736, "n_terminations": 172, "episode": 210, "ret": 3996.5920509892417, "length": 799, "terminated": true}
+{"kind": "train", "step": 99000, "n_terminations": 172, "bc_weight": 1.53, "sps": 207.0997885454072, "critic_loss": 137.70200708007812, "q1": 458.77397164916994, "q2": 458.77346212768555, "actor_loss": -0.9552286183834076, "bc_loss": 0.028682384356856345, "q_term": 0.9991840709447861}
+{"kind": "episode", "step": 99736, "n_terminations": 172, "episode": 211, "ret": 5312.876991853662, "length": 1000, "terminated": false}
+{"kind": "train", "step": 100000, "n_terminations": 172, "bc_weight": 1.525, "sps": 208.7193270389328, "critic_loss": 134.2250546646118, "q1": 458.282559173584, "q2": 458.282998840332, "actor_loss": -0.955185930967331, "bc_loss": 0.02879380326345563, "q_term": 0.9991684821844101}
+{"kind": "eval", "step": 100000, "n_terminations": 172, "mean_return": 4419.964346074648, "std_return": 1537.0307792264337, "returns": [5864.540807186917, 5848.933585013559, 5922.6882156267, 4818.22323417284, 3479.1134769034784, 5607.497458205509, 3524.245803453485, 5883.247321144556, 2815.359071857568, 5936.730851712263, 2453.376502803545, 2405.937120412004, 5820.528424964046, 2455.684351662607, 3873.9045284547824, 2266.3200101261555, 1965.807284797065, 5730.438132694497, 5897.620189885873, 5829.090550415524]}
+{"kind": "episode", "step": 100087, "n_terminations": 173, "episode": 212, "ret": 1759.765369960701, "length": 351, "terminated": true}
+{"kind": "episode", "step": 100537, "n_terminations": 174, "episode": 213, "ret": 2339.3422773276043, "length": 450, "terminated": true}
+{"kind": "train", "step": 101000, "n_terminations": 174, "bc_weight": 1.52, "sps": 123.87754815132215, "critic_loss": 133.58502703475952, "q1": 458.00961138916017, "q2": 458.00964056396487, "actor_loss": -0.9555653210878372, "bc_loss": 0.028711740527302028, "q_term": 0.9992786464691162}
+{"kind": "episode", "step": 101359, "n_terminations": 175, "episode": 214, "ret": 4402.708563819982, "length": 822, "terminated": true}
+{"kind": "train", "step": 102000, "n_terminations": 175, "bc_weight": 1.5150000000000001, "sps": 204.72158003928672, "critic_loss": 130.8337827987671, "q1": 456.6196940002441, "q2": 456.62134524536134, "actor_loss": -0.955769876241684, "bc_loss": 0.02864686108008027, "q_term": 0.9992411884069443}
+{"kind": "episode", "step": 102100, "n_terminations": 176, "episode": 215, "ret": 4076.4429369095974, "length": 741, "terminated": true}
+{"kind": "train", "step": 103000, "n_terminations": 176, "bc_weight": 1.51, "sps": 204.88424463984921, "critic_loss": 133.90130433654784, "q1": 456.95553176879883, "q2": 456.95539147949216, "actor_loss": -0.9558565359115601, "bc_loss": 0.02874605655670166, "q_term": 0.9993348093032837}
+{"kind": "episode", "step": 103100, "n_terminations": 176, "episode": 216, "ret": 5174.233894642398, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 103841, "n_terminations": 177, "episode": 217, "ret": 4201.028046250367, "length": 741, "terminated": true}
+{"kind": "train", "step": 104000, "n_terminations": 177, "bc_weight": 1.505, "sps": 205.53770775126782, "critic_loss": 131.28347440338135, "q1": 456.33856314086916, "q2": 456.33895227050783, "actor_loss": -0.9560712465047836, "bc_loss": 0.028655720759183167, "q_term": 0.9992697275876999}
+{"kind": "episode", "step": 104841, "n_terminations": 177, "episode": 218, "ret": 5735.332977852587, "length": 1000, "terminated": false}
+{"kind": "train", "step": 105000, "n_terminations": 177, "bc_weight": 1.5, "sps": 209.37142259267395, "critic_loss": 123.99687621307373, "q1": 456.5934220275879, "q2": 456.5937563171387, "actor_loss": -0.9567068538665772, "bc_loss": 0.02839031443744898, "q_term": 0.9993628791570663}
+{"kind": "episode", "step": 105212, "n_terminations": 178, "episode": 219, "ret": 1845.168898586951, "length": 371, "terminated": true}
+{"kind": "train", "step": 106000, "n_terminations": 178, "bc_weight": 1.495, "sps": 208.60896750621131, "critic_loss": 126.83060235977173, "q1": 455.68745669555665, "q2": 455.68762478637694, "actor_loss": -0.9565200804471969, "bc_loss": 0.02856444215029478, "q_term": 0.9992950571775436}
+{"kind": "episode", "step": 106097, "n_terminations": 179, "episode": 220, "ret": 4542.136884306097, "length": 885, "terminated": true}
+{"kind": "episode", "step": 106986, "n_terminations": 180, "episode": 221, "ret": 5170.575532745396, "length": 889, "terminated": true}
+{"kind": "train", "step": 107000, "n_terminations": 180, "bc_weight": 1.49, "sps": 210.97611987806323, "critic_loss": 121.33147911453247, "q1": 455.34015405273436, "q2": 455.3401622619629, "actor_loss": -0.9568898146152496, "bc_loss": 0.028514136649668217, "q_term": 0.9994471044540405}
+{"kind": "episode", "step": 107986, "n_terminations": 180, "episode": 222, "ret": 5445.449753698993, "length": 1000, "terminated": false}
+{"kind": "train", "step": 108000, "n_terminations": 180, "bc_weight": 1.4849999999999999, "sps": 200.53349326401644, "critic_loss": 123.08070444488526, "q1": 454.76194384765626, "q2": 454.7623407592773, "actor_loss": -0.9568621450662613, "bc_loss": 0.028546645157039165, "q_term": 0.9993250260353088}
+{"kind": "episode", "step": 108587, "n_terminations": 181, "episode": 223, "ret": 3261.5434741408635, "length": 601, "terminated": true}
+{"kind": "train", "step": 109000, "n_terminations": 181, "bc_weight": 1.48, "sps": 211.10438294720322, "critic_loss": 119.33289419174194, "q1": 454.5025054016113, "q2": 454.5035628662109, "actor_loss": -0.9565507581233978, "bc_loss": 0.0288239922337234, "q_term": 0.9992820525169372}
+{"kind": "episode", "step": 109587, "n_terminations": 181, "episode": 224, "ret": 5799.6037845341725, "length": 1000, "terminated": false}
+{"kind": "train", "step": 110000, "n_terminations": 181, "bc_weight": 1.475, "sps": 180.3978908825841, "critic_loss": 120.73504263305664, "q1": 454.3326847229004, "q2": 454.3353784484863, "actor_loss": -0.9572548687458038, "bc_loss": 0.028463692963123323, "q_term": 0.999309879899025}
+{"kind": "episode", "step": 110558, "n_terminations": 182, "episode": 225, "ret": 4932.044113515601, "length": 971, "terminated": true}
+{"kind": "train", "step": 111000, "n_terminations": 182, "bc_weight": 1.47, "sps": 208.7178937243118, "critic_loss": 118.34798720169067, "q1": 454.1207130737305, "q2": 454.1217808532715, "actor_loss": -0.9574407383203506, "bc_loss": 0.02845235988497734, "q_term": 0.9993365079164505}
+{"kind": "episode", "step": 111295, "n_terminations": 183, "episode": 226, "ret": 3779.3513566671822, "length": 737, "terminated": true}
+{"kind": "train", "step": 112000, "n_terminations": 183, "bc_weight": 1.4649999999999999, "sps": 197.79889460407978, "critic_loss": 115.02633811569214, "q1": 453.15075555419924, "q2": 453.15021307373047, "actor_loss": -0.9577010732889175, "bc_loss": 0.028392978593707086, "q_term": 0.9993674830198288}
+{"kind": "episode", "step": 112108, "n_terminations": 184, "episode": 227, "ret": 4169.569304002821, "length": 813, "terminated": true}
+{"kind": "episode", "step": 112586, "n_terminations": 185, "episode": 228, "ret": 2396.576269250967, "length": 478, "terminated": true}
+{"kind": "train", "step": 113000, "n_terminations": 185, "bc_weight": 1.46, "sps": 215.36870385524657, "critic_loss": 113.96065406799316, "q1": 453.1111810913086, "q2": 453.1135003662109, "actor_loss": -0.9576615673303605, "bc_loss": 0.028505097556859253, "q_term": 0.9993500385284424}
+{"kind": "episode", "step": 113234, "n_terminations": 186, "episode": 229, "ret": 3589.017079783679, "length": 648, "terminated": true}
+{"kind": "episode", "step": 113568, "n_terminations": 187, "episode": 230, "ret": 1692.3404940938105, "length": 334, "terminated": true}
+{"kind": "train", "step": 114000, "n_terminations": 187, "bc_weight": 1.455, "sps": 215.6489978241287, "critic_loss": 112.13186236572265, "q1": 452.43662420654294, "q2": 452.4387894897461, "actor_loss": -0.9579389059543609, "bc_loss": 0.02844078330695629, "q_term": 0.9993909878730773}
+{"kind": "episode", "step": 114568, "n_terminations": 187, "episode": 231, "ret": 5693.119395458128, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 114939, "n_terminations": 188, "episode": 232, "ret": 1660.7139976453127, "length": 371, "terminated": true}
+{"kind": "train", "step": 115000, "n_terminations": 188, "bc_weight": 1.45, "sps": 220.04393005019827, "critic_loss": 111.342441822052, "q1": 452.6049174499512, "q2": 452.6060361328125, "actor_loss": -0.9582271943092346, "bc_loss": 0.02832835964858532, "q_term": 0.9993742381334305}
+{"kind": "episode", "step": 115567, "n_terminations": 189, "episode": 233, "ret": 3443.3692031831843, "length": 628, "terminated": true}
+{"kind": "train", "step": 116000, "n_terminations": 189, "bc_weight": 1.4449999999999998, "sps": 219.29099065341208, "critic_loss": 109.16135240936279, "q1": 452.1369046020508, "q2": 452.13827825927734, "actor_loss": -0.958348062634468, "bc_loss": 0.02830001286417246, "q_term": 0.9993124570846558}
+{"kind": "episode", "step": 116248, "n_terminations": 190, "episode": 234, "ret": 3738.5267581233584, "length": 681, "terminated": true}
+{"kind": "episode", "step": 116879, "n_terminations": 191, "episode": 235, "ret": 3389.9210779059467, "length": 631, "terminated": true}
+{"kind": "train", "step": 117000, "n_terminations": 191, "bc_weight": 1.44, "sps": 198.9025396979556, "critic_loss": 111.86154666137695, "q1": 451.36914920043944, "q2": 451.37069540405275, "actor_loss": -0.9581645864248276, "bc_loss": 0.028495528116822242, "q_term": 0.9992692084312439}
+{"kind": "episode", "step": 117879, "n_terminations": 191, "episode": 236, "ret": 5073.104318128044, "length": 1000, "terminated": false}
+{"kind": "train", "step": 118000, "n_terminations": 191, "bc_weight": 1.435, "sps": 212.66154058012134, "critic_loss": 105.16622524261474, "q1": 450.8494573974609, "q2": 450.849636138916, "actor_loss": -0.9583639069795609, "bc_loss": 0.028510146785527466, "q_term": 0.9993469009399414}
+{"kind": "episode", "step": 118717, "n_terminations": 192, "episode": 237, "ret": 4374.080123145124, "length": 838, "terminated": true}
+{"kind": "train", "step": 119000, "n_terminations": 192, "bc_weight": 1.4300000000000002, "sps": 208.76935997616002, "critic_loss": 108.48813715362549, "q1": 450.6510397338867, "q2": 450.6493642578125, "actor_loss": -0.9588860471248627, "bc_loss": 0.028168911073356867, "q_term": 0.9992380683422089}
+{"kind": "episode", "step": 119527, "n_terminations": 193, "episode": 238, "ret": 4569.915655515761, "length": 810, "terminated": true}
+{"kind": "episode", "step": 119965, "n_terminations": 194, "episode": 239, "ret": 2324.9272161274334, "length": 438, "terminated": true}
+{"kind": "train", "step": 120000, "n_terminations": 194, "bc_weight": 1.425, "sps": 213.64958923316715, "critic_loss": 106.99575159835815, "q1": 450.5749045715332, "q2": 450.5743172302246, "actor_loss": -0.9590218993425369, "bc_loss": 0.028233389921486378, "q_term": 0.999325321316719}
+{"kind": "eval", "step": 120000, "n_terminations": 194, "mean_return": 3943.5097093505747, "std_return": 1636.9155862428236, "returns": [2294.3271913784783, 2560.7346995596063, 2081.9135227877173, 5873.11233200974, 2457.3914205523147, 4364.6892597716715, 5871.237199873098, 1875.6684331749946, 2901.043800455382, 5873.386722986188, 5073.65059615222, 5950.478907049054, 2393.0983662543413, 5932.218197363991, 2506.621278179413, 4173.052977844889, 5898.390666111093, 5991.5862911327495, 2470.207471417221, 2327.3848529573297]}
+{"kind": "episode", "step": 120333, "n_terminations": 195, "episode": 240, "ret": 1723.9086192789428, "length": 368, "terminated": true}
+{"kind": "episode", "step": 120855, "n_terminations": 196, "episode": 241, "ret": 2655.9640614072696, "length": 522, "terminated": true}
+{"kind": "train", "step": 121000, "n_terminations": 196, "bc_weight": 1.42, "sps": 134.0426318631908, "critic_loss": 107.64206212997436, "q1": 449.355540435791, "q2": 449.35497271728514, "actor_loss": -0.9592858600616455, "bc_loss": 0.02808460183441639, "q_term": 0.99923615026474}
+{"kind": "episode", "step": 121337, "n_terminations": 197, "episode": 242, "ret": 2402.7298225441705, "length": 482, "terminated": true}
+{"kind": "episode", "step": 121639, "n_terminations": 198, "episode": 243, "ret": 1313.207277923253, "length": 302, "terminated": true}
+{"kind": "train", "step": 122000, "n_terminations": 198, "bc_weight": 1.415, "sps": 199.10252756912058, "critic_loss": 108.17591734313964, "q1": 449.17735845947266, "q2": 449.17820486450194, "actor_loss": -0.9589331481456757, "bc_loss": 0.0283131187222898, "q_term": 0.9990668479204178}
+{"kind": "episode", "step": 122034, "n_terminations": 199, "episode": 244, "ret": 1839.2830761983425, "length": 395, "terminated": true}
+{"kind": "train", "step": 123000, "n_terminations": 199, "bc_weight": 1.4100000000000001, "sps": 206.67003076519183, "critic_loss": 105.18185325622558, "q1": 449.12952630615234, "q2": 449.1293639526367, "actor_loss": -0.959319759130478, "bc_loss": 0.028196675702929497, "q_term": 0.9991474615335465}
+{"kind": "episode", "step": 123034, "n_terminations": 199, "episode": 245, "ret": 5916.837855512407, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 123480, "n_terminations": 200, "episode": 246, "ret": 2367.567360061677, "length": 446, "terminated": true}
+{"kind": "episode", "step": 123834, "n_terminations": 201, "episode": 247, "ret": 1831.4663574446233, "length": 354, "terminated": true}
+{"kind": "train", "step": 124000, "n_terminations": 201, "bc_weight": 1.405, "sps": 200.64737335315678, "critic_loss": 103.75250246047973, "q1": 448.39374340820314, "q2": 448.39261953735354, "actor_loss": -0.9593581445217133, "bc_loss": 0.028198221638798714, "q_term": 0.9990470414161682}
+{"kind": "episode", "step": 124418, "n_terminations": 202, "episode": 248, "ret": 2693.5842083365164, "length": 584, "terminated": true}
+{"kind": "episode", "step": 124849, "n_terminations": 203, "episode": 249, "ret": 1943.5298937903892, "length": 431, "terminated": true}
+{"kind": "train", "step": 125000, "n_terminations": 203, "bc_weight": 1.4, "sps": 212.65989087596495, "critic_loss": 105.38661724853516, "q1": 448.34009310913086, "q2": 448.3401351928711, "actor_loss": -0.9594543803930282, "bc_loss": 0.028310987289994954, "q_term": 0.9991604378223419}
+{"kind": "episode", "step": 125849, "n_terminations": 203, "episode": 250, "ret": 5520.485171720147, "length": 1000, "terminated": false}
+{"kind": "train", "step": 126000, "n_terminations": 203, "bc_weight": 1.395, "sps": 214.99217211495292, "critic_loss": 102.17220983886719, "q1": 448.2849896850586, "q2": 448.2816795043945, "actor_loss": -0.9596096769571304, "bc_loss": 0.028255169454962016, "q_term": 0.9990961266756058}
+{"kind": "episode", "step": 126789, "n_terminations": 204, "episode": 251, "ret": 4323.59059577789, "length": 940, "terminated": true}
+{"kind": "train", "step": 127000, "n_terminations": 204, "bc_weight": 1.3900000000000001, "sps": 210.00171584100767, "critic_loss": 105.01565604400635, "q1": 447.83133435058596, "q2": 447.83062588500974, "actor_loss": -0.9599110749959946, "bc_loss": 0.028209410775452852, "q_term": 0.9991926579475403}
+{"kind": "episode", "step": 127647, "n_terminations": 205, "episode": 252, "ret": 4882.130336510606, "length": 858, "terminated": true}
+{"kind": "episode", "step": 127995, "n_terminations": 206, "episode": 253, "ret": 1761.6772016514583, "length": 348, "terminated": true}
+{"kind": "train", "step": 128000, "n_terminations": 206, "bc_weight": 1.385, "sps": 214.9072517486208, "critic_loss": 107.51726418685914, "q1": 447.04657678222657, "q2": 447.04727282714845, "actor_loss": -0.9598388066291809, "bc_loss": 0.028280828896909953, "q_term": 0.9990783227682114}
+{"kind": "episode", "step": 128728, "n_terminations": 207, "episode": 254, "ret": 3744.058941469176, "length": 733, "terminated": true}
+{"kind": "train", "step": 129000, "n_terminations": 207, "bc_weight": 1.38, "sps": 206.3879578156663, "critic_loss": 103.71277164077759, "q1": 447.04283444213866, "q2": 447.0412079162598, "actor_loss": -0.9602214925289154, "bc_loss": 0.028170696157962083, "q_term": 0.9991674484014511}
+{"kind": "episode", "step": 129145, "n_terminations": 208, "episode": 255, "ret": 1989.6193675779252, "length": 417, "terminated": true}
+{"kind": "train", "step": 130000, "n_terminations": 208, "bc_weight": 1.375, "sps": 205.6027643479274, "critic_loss": 100.6344422454834, "q1": 446.89466018676757, "q2": 446.8941342468262, "actor_loss": -0.960455949306488, "bc_loss": 0.0281110011190176, "q_term": 0.9991789844036102}
+{"kind": "episode", "step": 130145, "n_terminations": 208, "episode": 256, "ret": 5686.097497269085, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 130832, "n_terminations": 209, "episode": 257, "ret": 3469.3623821372544, "length": 687, "terminated": true}
+{"kind": "train", "step": 131000, "n_terminations": 209, "bc_weight": 1.37, "sps": 208.92734542676294, "critic_loss": 102.77334577178955, "q1": 446.7419368591309, "q2": 446.74010189819336, "actor_loss": -0.9604772261381149, "bc_loss": 0.028149316187947988, "q_term": 0.9991117975711823}
+{"kind": "episode", "step": 131255, "n_terminations": 210, "episode": 258, "ret": 2086.1218141450854, "length": 423, "terminated": true}
+{"kind": "train", "step": 132000, "n_terminations": 210, "bc_weight": 1.365, "sps": 203.08316388771001, "critic_loss": 104.01078302764893, "q1": 445.852425201416, "q2": 445.8496712036133, "actor_loss": -0.960616423368454, "bc_loss": 0.02811418631672859, "q_term": 0.999062688112259}
+{"kind": "episode", "step": 132255, "n_terminations": 210, "episode": 259, "ret": 4415.751237551667, "length": 1000, "terminated": false}
+{"kind": "train", "step": 133000, "n_terminations": 210, "bc_weight": 1.3599999999999999, "sps": 202.7528594226429, "critic_loss": 104.88575528717041, "q1": 445.6795783081055, "q2": 445.6786393737793, "actor_loss": -0.9608656524419784, "bc_loss": 0.028124308794736864, "q_term": 0.9991846933364869}
+{"kind": "episode", "step": 133255, "n_terminations": 210, "episode": 260, "ret": 4671.411088333333, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 133817, "n_terminations": 211, "episode": 261, "ret": 2422.625236447419, "length": 562, "terminated": true}
+{"kind": "train", "step": 134000, "n_terminations": 211, "bc_weight": 1.355, "sps": 207.84822411173872, "critic_loss": 97.01234803771973, "q1": 445.4554324645996, "q2": 445.45481588745116, "actor_loss": -0.9610711780786514, "bc_loss": 0.028057067573070527, "q_term": 0.9991583077907562}
+{"kind": "episode", "step": 134519, "n_terminations": 212, "episode": 262, "ret": 3970.344368781076, "length": 702, "terminated": true}
+{"kind": "train", "step": 135000, "n_terminations": 212, "bc_weight": 1.35, "sps": 208.70923193752273, "critic_loss": 99.06342657089233, "q1": 445.24129678344724, "q2": 445.2401909790039, "actor_loss": -0.9611986800432205, "bc_loss": 0.028048532251268625, "q_term": 0.9991338942050934}
+{"kind": "episode", "step": 135344, "n_terminations": 213, "episode": 263, "ret": 4671.904542344615, "length": 825, "terminated": true}
+{"kind": "episode", "step": 135680, "n_terminations": 214, "episode": 264, "ret": 1594.0943076774874, "length": 336, "terminated": true}
+{"kind": "train", "step": 136000, "n_terminations": 214, "bc_weight": 1.345, "sps": 196.31752062108976, "critic_loss": 97.96044863510132, "q1": 445.0516098022461, "q2": 445.0512032775879, "actor_loss": -0.9613032898902893, "bc_loss": 0.028092908587306738, "q_term": 0.9991583471298218}
+{"kind": "episode", "step": 136680, "n_terminations": 214, "episode": 265, "ret": 5215.535932626608, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 136696, "n_terminations": 215, "episode": 266, "ret": 2.52547833493348, "length": 16, "terminated": true}
+{"kind": "train", "step": 137000, "n_terminations": 215, "bc_weight": 1.3399999999999999, "sps": 215.04117863146004, "critic_loss": 100.1658682861328, "q1": 444.36462841796873, "q2": 444.3632723693848, "actor_loss": -0.9615267053842544, "bc_loss": 0.028034110751003028, "q_term": 0.9991621828079223}
+{"kind": "episode", "step": 137341, "n_terminations": 216, "episode": 267, "ret": 3616.092165516711, "length": 645, "terminated": true}
+{"kind": "train", "step": 138000, "n_terminations": 216, "bc_weight": 1.335, "sps": 210.38303992192817, "critic_loss": 97.88350791931153, "q1": 444.75945056152347, "q2": 444.7569468078613, "actor_loss": -0.961769523859024, "bc_loss": 0.027886404376477002, "q_term": 0.9990675221681595}
+{"kind": "episode", "step": 138341, "n_terminations": 216, "episode": 268, "ret": 5784.479091819861, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 138638, "n_terminations": 217, "episode": 269, "ret": 1276.9285400799395, "length": 297, "terminated": true}
+{"kind": "train", "step": 139000, "n_terminations": 217, "bc_weight": 1.33, "sps": 202.38962651252842, "critic_loss": 99.58279969406128, "q1": 444.4256273498535, "q2": 444.4240907287598, "actor_loss": -0.9620869805812836, "bc_loss": 0.02785144827514887, "q_term": 0.9991989088058472}
+{"kind": "episode", "step": 139446, "n_terminations": 218, "episode": 270, "ret": 4515.513284024914, "length": 808, "terminated": true}
+{"kind": "episode", "step": 139907, "n_terminations": 219, "episode": 271, "ret": 2332.427485921935, "length": 461, "terminated": true}
+{"kind": "train", "step": 140000, "n_terminations": 219, "bc_weight": 1.325, "sps": 197.0288937385195, "critic_loss": 96.2554123878479, "q1": 444.3418748168945, "q2": 444.34262786865236, "actor_loss": -0.9624215391874313, "bc_loss": 0.027675135403871537, "q_term": 0.9991603200435638}
+{"kind": "eval", "step": 140000, "n_terminations": 219, "mean_return": 4901.246497145841, "std_return": 1394.0242149306432, "returns": [2580.521940249803, 5923.071221657244, 5970.898887468113, 2475.937221820951, 5905.147402131396, 5839.424266401809, 4569.535173759139, 4533.683120121696, 2381.9997967529457, 5971.3327391303865, 5874.327513638911, 5949.739010569501, 4544.993028959805, 5953.37409619603, 2401.09327210117, 5945.176755192382, 5909.434359581852, 5953.600785374583, 5882.085185209428, 3459.554166599687]}
+{"kind": "episode", "step": 140446, "n_terminations": 220, "episode": 272, "ret": 2845.9247047353647, "length": 539, "terminated": true}
+{"kind": "episode", "step": 140986, "n_terminations": 221, "episode": 273, "ret": 2955.4802672831343, "length": 540, "terminated": true}
+{"kind": "train", "step": 141000, "n_terminations": 221, "bc_weight": 1.3199999999999998, "sps": 120.21548252871706, "critic_loss": 97.43124723434448, "q1": 444.13005569458005, "q2": 444.128779296875, "actor_loss": -0.9621239284276962, "bc_loss": 0.028010372139513493, "q_term": 0.999167559504509}
+{"kind": "episode", "step": 141520, "n_terminations": 222, "episode": 274, "ret": 2912.7902820469817, "length": 534, "terminated": true}
+{"kind": "train", "step": 142000, "n_terminations": 222, "bc_weight": 1.315, "sps": 211.38958519589895, "critic_loss": 95.7046100845337, "q1": 443.8902078857422, "q2": 443.8875685424805, "actor_loss": -0.9623353618383408, "bc_loss": 0.0279848404712975, "q_term": 0.9992052041292191}
+{"kind": "episode", "step": 142520, "n_terminations": 222, "episode": 275, "ret": 5540.975135725576, "length": 1000, "terminated": false}
+{"kind": "train", "step": 143000, "n_terminations": 222, "bc_weight": 1.31, "sps": 210.91613538325873, "critic_loss": 96.93576853942871, "q1": 443.7206109619141, "q2": 443.72046356201173, "actor_loss": -0.9623757582902909, "bc_loss": 0.028056810095906257, "q_term": 0.9992001051902771}
+{"kind": "episode", "step": 143322, "n_terminations": 223, "episode": 276, "ret": 3855.9010686951347, "length": 802, "terminated": true}
+{"kind": "train", "step": 144000, "n_terminations": 223, "bc_weight": 1.3050000000000002, "sps": 206.49484068630287, "critic_loss": 92.19432908248902, "q1": 443.4064861755371, "q2": 443.40576388549806, "actor_loss": -0.9627200988531113, "bc_loss": 0.027946964252740146, "q_term": 0.9992605612277985}
+{"kind": "episode", "step": 144158, "n_terminations": 224, "episode": 277, "ret": 4262.273887986556, "length": 836, "terminated": true}
+{"kind": "episode", "step": 144796, "n_terminations": 225, "episode": 278, "ret": 3380.6564401488945, "length": 638, "terminated": true}
+{"kind": "train", "step": 145000, "n_terminations": 225, "bc_weight": 1.3, "sps": 213.6042280997436, "critic_loss": 96.34385848617553, "q1": 443.5890335998535, "q2": 443.5897914123535, "actor_loss": -0.9625232799053192, "bc_loss": 0.028097626138478517, "q_term": 0.9991202577352524}
+{"kind": "episode", "step": 145398, "n_terminations": 226, "episode": 279, "ret": 3269.0393942911855, "length": 602, "terminated": true}
+{"kind": "episode", "step": 145765, "n_terminations": 227, "episode": 280, "ret": 1673.4630276565847, "length": 367, "terminated": true}
+{"kind": "train", "step": 146000, "n_terminations": 227, "bc_weight": 1.295, "sps": 209.47387562159014, "critic_loss": 94.18290389251709, "q1": 443.11796273803714, "q2": 443.11537173461915, "actor_loss": -0.9629595487117767, "bc_loss": 0.027981082536280157, "q_term": 0.9992650126218796}
+{"kind": "episode", "step": 146712, "n_terminations": 228, "episode": 281, "ret": 5439.338272295276, "length": 947, "terminated": true}
+{"kind": "train", "step": 147000, "n_terminations": 228, "bc_weight": 1.29, "sps": 205.31506210673132, "critic_loss": 92.87981726074219, "q1": 443.1372095947266, "q2": 443.1353969421387, "actor_loss": -0.9628242423534393, "bc_loss": 0.02801944487541914, "q_term": 0.9990391352176666}
+{"kind": "episode", "step": 147052, "n_terminations": 229, "episode": 282, "ret": 1712.697786046211, "length": 340, "terminated": true}
+{"kind": "train", "step": 148000, "n_terminations": 229, "bc_weight": 1.2850000000000001, "sps": 209.59874693620225, "critic_loss": 94.8593687171936, "q1": 442.62450720214844, "q2": 442.6229843444824, "actor_loss": -0.9631681125164032, "bc_loss": 0.02799328616634011, "q_term": 0.9992092710733413}
+{"kind": "episode", "step": 148052, "n_terminations": 229, "episode": 283, "ret": 5582.139700091308, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 148429, "n_terminations": 230, "episode": 284, "ret": 1925.0037711227678, "length": 377, "terminated": true}
+{"kind": "train", "step": 149000, "n_terminations": 230, "bc_weight": 1.28, "sps": 204.53268935725896, "critic_loss": 93.87525112915039, "q1": 442.8498717651367, "q2": 442.8505760498047, "actor_loss": -0.9632570422887802, "bc_loss": 0.028004345126450062, "q_term": 0.9991723123788834}
+{"kind": "episode", "step": 149429, "n_terminations": 230, "episode": 285, "ret": 5698.7734521148395, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 149444, "n_terminations": 231, "episode": 286, "ret": 1.2485990951196129, "length": 15, "terminated": true}
+{"kind": "episode", "step": 149973, "n_terminations": 232, "episode": 287, "ret": 2749.5012759312117, "length": 529, "terminated": true}
+{"kind": "train", "step": 150000, "n_terminations": 232, "bc_weight": 1.275, "sps": 215.7389885290625, "critic_loss": 96.26763537216186, "q1": 442.96964031982424, "q2": 442.9673201904297, "actor_loss": -0.9636323797702789, "bc_loss": 0.027798810373991727, "q_term": 0.9991451570987702}
+{"kind": "episode", "step": 150495, "n_terminations": 233, "episode": 288, "ret": 2665.68200397486, "length": 522, "terminated": true}
+{"kind": "train", "step": 151000, "n_terminations": 233, "bc_weight": 1.27, "sps": 204.10121246019122, "critic_loss": 94.77590718078613, "q1": 442.6686293029785, "q2": 442.66724880981445, "actor_loss": -0.963963791012764, "bc_loss": 0.027703631114214658, "q_term": 0.9992164297103882}
+{"kind": "episode", "step": 151144, "n_terminations": 234, "episode": 289, "ret": 3021.083203177904, "length": 649, "terminated": true}
+{"kind": "episode", "step": 151877, "n_terminations": 235, "episode": 290, "ret": 4046.0263061535065, "length": 733, "terminated": true}
+{"kind": "train", "step": 152000, "n_terminations": 235, "bc_weight": 1.2650000000000001, "sps": 204.9333167274785, "critic_loss": 90.08531956100464, "q1": 442.7354834289551, "q2": 442.7345439453125, "actor_loss": -0.9638065242767334, "bc_loss": 0.027922637026757003, "q_term": 0.9991984961032867}
+{"kind": "episode", "step": 152648, "n_terminations": 236, "episode": 291, "ret": 4401.6271902278895, "length": 771, "terminated": true}
+{"kind": "train", "step": 153000, "n_terminations": 236, "bc_weight": 1.26, "sps": 194.35861486567893, "critic_loss": 88.67742854690552, "q1": 442.1737190246582, "q2": 442.1717403259277, "actor_loss": -0.9642959132194519, "bc_loss": 0.027680063292384146, "q_term": 0.9992418429851532}
+{"kind": "episode", "step": 153497, "n_terminations": 237, "episode": 292, "ret": 4961.542420833464, "length": 849, "terminated": true}
+{"kind": "train", "step": 154000, "n_terminations": 237, "bc_weight": 1.255, "sps": 212.5069785547158, "critic_loss": 91.45194651794434, "q1": 442.32541738891604, "q2": 442.3240950012207, "actor_loss": -0.9641036026477814, "bc_loss": 0.0278809980340302, "q_term": 0.9991639792919159}
+{"kind": "episode", "step": 154497, "n_terminations": 237, "episode": 293, "ret": 5126.565252224626, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 154829, "n_terminations": 238, "episode": 294, "ret": 1429.1993368382423, "length": 332, "terminated": true}
+{"kind": "train", "step": 155000, "n_terminations": 238, "bc_weight": 1.25, "sps": 206.7484425488017, "critic_loss": 96.11532265853882, "q1": 442.05754663085935, "q2": 442.0579691772461, "actor_loss": -0.9640805728435516, "bc_loss": 0.027969471875578165, "q_term": 0.9991123231649399}
+{"kind": "episode", "step": 155815, "n_terminations": 239, "episode": 295, "ret": 5160.244440001562, "length": 986, "terminated": true}
+{"kind": "train", "step": 156000, "n_terminations": 239, "bc_weight": 1.245, "sps": 207.98482862131922, "critic_loss": 95.00885665893554, "q1": 442.3026776428223, "q2": 442.30132354736327, "actor_loss": -0.9647025681734085, "bc_loss": 0.027647905200719834, "q_term": 0.9991932282447815}
+{"kind": "episode", "step": 156340, "n_terminations": 240, "episode": 296, "ret": 2618.536183823779, "length": 525, "terminated": true}
+{"kind": "episode", "step": 156679, "n_terminations": 241, "episode": 297, "ret": 1746.3886057302398, "length": 339, "terminated": true}
+{"kind": "train", "step": 157000, "n_terminations": 241, "bc_weight": 1.24, "sps": 212.69093763941936, "critic_loss": 89.85877793121338, "q1": 442.23876638793945, "q2": 442.23725173950197, "actor_loss": -0.9650215872526169, "bc_loss": 0.02760986417904496, "q_term": 0.9993265888690949}
+{"kind": "episode", "step": 157679, "n_terminations": 241, "episode": 298, "ret": 5425.43083723909, "length": 1000, "terminated": false}
+{"kind": "train", "step": 158000, "n_terminations": 241, "bc_weight": 1.2349999999999999, "sps": 208.93297583178338, "critic_loss": 89.49341313934326, "q1": 442.12757458496094, "q2": 442.1252023925781, "actor_loss": -0.9649764013290405, "bc_loss": 0.02771684940159321, "q_term": 0.999275955080986}
+{"kind": "episode", "step": 158133, "n_terminations": 242, "episode": 299, "ret": 2359.098154814337, "length": 454, "terminated": true}
+{"kind": "episode", "step": 158947, "n_terminations": 243, "episode": 300, "ret": 4669.984812488459, "length": 814, "terminated": true}
+{"kind": "train", "step": 159000, "n_terminations": 243, "bc_weight": 1.23, "sps": 207.82735862248097, "critic_loss": 93.7509734840393, "q1": 442.00291232299804, "q2": 442.0031791687012, "actor_loss": -0.9648156428337097, "bc_loss": 0.02788035398721695, "q_term": 0.9991778819561005}
+{"kind": "episode", "step": 159245, "n_terminations": 244, "episode": 301, "ret": 1352.835094090531, "length": 298, "terminated": true}
+{"kind": "episode", "step": 159261, "n_terminations": 245, "episode": 302, "ret": 2.463467605872455, "length": 16, "terminated": true}
+{"kind": "episode", "step": 159688, "n_terminations": 246, "episode": 303, "ret": 2149.5689218502043, "length": 427, "terminated": true}
+{"kind": "train", "step": 160000, "n_terminations": 246, "bc_weight": 1.225, "sps": 208.1245663765539, "critic_loss": 89.86144347381592, "q1": 441.32620278930665, "q2": 441.32503912353513, "actor_loss": -0.9650592077970505, "bc_loss": 0.027820739548653363, "q_term": 0.999209159731865}
+{"kind": "eval", "step": 160000, "n_terminations": 246, "mean_return": 3621.1423676277473, "std_return": 1775.864633918713, "returns": [2265.6969666518075, 2040.2729247021125, 5936.417028896273, 5955.0669641111945, 2117.551134863456, 5886.859748315811, 1699.6180770287156, 5987.173447049983, 1781.819143736755, 5936.53815861438, 3593.975847716597, 2327.07121535484, 1879.131217513872, 3050.9525291382156, 2887.8542009974135, 1707.09095860833, 5940.547008778672, 3202.374122611802, 2212.763590085057, 6014.073067779671]}
+{"kind": "episode", "step": 160688, "n_terminations": 246, "episode": 304, "ret": 4582.8139121003105, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 160705, "n_terminations": 247, "episode": 305, "ret": 4.3023966803383225, "length": 17, "terminated": true}
+{"kind": "train", "step": 161000, "n_terminations": 247, "bc_weight": 1.22, "sps": 132.25172673110606, "critic_loss": 92.76504132843017, "q1": 441.4831932678223, "q2": 441.4824284057617, "actor_loss": -0.9652782034873962, "bc_loss": 0.027825586389750242, "q_term": 0.9992946031093597}
+{"kind": "episode", "step": 161462, "n_terminations": 248, "episode": 306, "ret": 4293.532937680524, "length": 757, "terminated": true}
+{"kind": "episode", "step": 161968, "n_terminations": 249, "episode": 307, "ret": 2706.803034460735, "length": 506, "terminated": true}
+{"kind": "train", "step": 162000, "n_terminations": 249, "bc_weight": 1.2149999999999999, "sps": 211.2649977706459, "critic_loss": 91.79511417388916, "q1": 441.0625021057129, "q2": 441.06192028808596, "actor_loss": -0.9653880598545075, "bc_loss": 0.02770675791054964, "q_term": 0.9991209263801575}
+{"kind": "episode", "step": 162491, "n_terminations": 250, "episode": 308, "ret": 2556.340244799059, "length": 523, "terminated": true}
+{"kind": "episode", "step": 162854, "n_terminations": 251, "episode": 309, "ret": 1723.4774069904954, "length": 363, "terminated": true}
+{"kind": "train", "step": 163000, "n_terminations": 251, "bc_weight": 1.21, "sps": 216.75403812083013, "critic_loss": 89.0928292388916, "q1": 440.9999166564941, "q2": 440.9975980224609, "actor_loss": -0.9657515025138855, "bc_loss": 0.027704313732683658, "q_term": 0.9993428250551224}
+{"kind": "episode", "step": 163854, "n_terminations": 251, "episode": 310, "ret": 5575.516499453952, "length": 1000, "terminated": false}
+{"kind": "train", "step": 164000, "n_terminations": 251, "bc_weight": 1.205, "sps": 211.88726696805287, "critic_loss": 87.94032754898072, "q1": 440.7783193054199, "q2": 440.7781726074219, "actor_loss": -0.9658593306541443, "bc_loss": 0.027648659620434047, "q_term": 0.9992450145483017}
+{"kind": "episode", "step": 164555, "n_terminations": 252, "episode": 311, "ret": 3790.2773480551027, "length": 701, "terminated": true}
+{"kind": "episode", "step": 164573, "n_terminations": 253, "episode": 312, "ret": 3.5262471245488305, "length": 18, "terminated": true}
+{"kind": "train", "step": 165000, "n_terminations": 253, "bc_weight": 1.2, "sps": 205.73591760250758, "critic_loss": 90.81379022216797, "q1": 440.66127786254884, "q2": 440.66103326416015, "actor_loss": -0.966062998175621, "bc_loss": 0.027552445147186518, "q_term": 0.9991948826313019}
+{"kind": "episode", "step": 165055, "n_terminations": 254, "episode": 313, "ret": 2406.782450848313, "length": 482, "terminated": true}
+{"kind": "episode", "step": 165435, "n_terminations": 255, "episode": 314, "ret": 1643.915730038983, "length": 380, "terminated": true}
+{"kind": "episode", "step": 165887, "n_terminations": 256, "episode": 315, "ret": 2116.5004578831968, "length": 452, "terminated": true}
+{"kind": "train", "step": 166000, "n_terminations": 256, "bc_weight": 1.1949999999999998, "sps": 203.04572656273487, "critic_loss": 94.65581669235229, "q1": 440.3431678466797, "q2": 440.3426630554199, "actor_loss": -0.9662178446054459, "bc_loss": 0.027600847113877534, "q_term": 0.999269967675209}
+{"kind": "episode", "step": 166887, "n_terminations": 256, "episode": 316, "ret": 5209.519199190848, "length": 1000, "terminated": false}
+{"kind": "train", "step": 167000, "n_terminations": 256, "bc_weight": 1.19, "sps": 208.41253827079225, "critic_loss": 86.23298142623901, "q1": 440.41079287719725, "q2": 440.4083426818848, "actor_loss": -0.9664220771789551, "bc_loss": 0.027634880527853966, "q_term": 0.9993765245676041}
+{"kind": "episode", "step": 167448, "n_terminations": 257, "episode": 317, "ret": 2874.272024004091, "length": 561, "terminated": true}
+{"kind": "episode", "step": 167998, "n_terminations": 258, "episode": 318, "ret": 2935.1467258367848, "length": 550, "terminated": true}
+{"kind": "train", "step": 168000, "n_terminations": 258, "bc_weight": 1.185, "sps": 205.97493210416036, "critic_loss": 92.09418487548828, "q1": 440.546081237793, "q2": 440.54479550170896, "actor_loss": -0.9662476377487182, "bc_loss": 0.027826148830354214, "q_term": 0.9992914054393768}
+{"kind": "episode", "step": 168746, "n_terminations": 259, "episode": 319, "ret": 3607.444167613664, "length": 748, "terminated": true}
+{"kind": "train", "step": 169000, "n_terminations": 259, "bc_weight": 1.1800000000000002, "sps": 204.9082071416131, "critic_loss": 95.00340498352051, "q1": 440.1747858276367, "q2": 440.1737111816406, "actor_loss": -0.9664533954858779, "bc_loss": 0.027710368540138006, "q_term": 0.9992208698987961}
+{"kind": "episode", "step": 169281, "n_terminations": 260, "episode": 320, "ret": 2814.3183685923, "length": 535, "terminated": true}
+{"kind": "train", "step": 170000, "n_terminations": 260, "bc_weight": 1.175, "sps": 204.47472743432212, "critic_loss": 87.86529817962646, "q1": 440.2018452758789, "q2": 440.20148458862303, "actor_loss": -0.9666851398944855, "bc_loss": 0.027691792480647563, "q_term": 0.9992919914722442}
+{"kind": "episode", "step": 170053, "n_terminations": 261, "episode": 321, "ret": 3815.9180318915965, "length": 772, "terminated": true}
+{"kind": "episode", "step": 170363, "n_terminations": 262, "episode": 322, "ret": 1216.079633031984, "length": 310, "terminated": true}
+{"kind": "train", "step": 171000, "n_terminations": 262, "bc_weight": 1.17, "sps": 205.40655110275833, "critic_loss": 85.43563098907471, "q1": 439.2106442565918, "q2": 439.2095690612793, "actor_loss": -0.9666167095899582, "bc_loss": 0.02782839320972562, "q_term": 0.9992455676794052}
+{"kind": "episode", "step": 171363, "n_terminations": 262, "episode": 323, "ret": 4428.853009382778, "length": 1000, "terminated": false}
+{"kind": "train", "step": 172000, "n_terminations": 262, "bc_weight": 1.165, "sps": 144.6872511966707, "critic_loss": 86.7593823852539, "q1": 439.46888540649417, "q2": 439.4675373840332, "actor_loss": -0.9665414279699326, "bc_loss": 0.027926035702228545, "q_term": 0.9991448397636413}
+{"kind": "episode", "step": 172363, "n_terminations": 262, "episode": 324, "ret": 5566.989656447756, "length": 1000, "terminated": false}
+{"kind": "train", "step": 173000, "n_terminations": 262, "bc_weight": 1.1600000000000001, "sps": 141.3045657101315, "critic_loss": 88.07213325881958, "q1": 439.5538432617187, "q2": 439.5513284301758, "actor_loss": -0.9670189116001129, "bc_loss": 0.02774328663945198, "q_term": 0.9992702467441559}
+{"kind": "episode", "step": 173363, "n_terminations": 262, "episode": 325, "ret": 5418.819922604433, "length": 1000, "terminated": false}
+{"kind": "train", "step": 174000, "n_terminations": 262, "bc_weight": 1.155, "sps": 209.50596639136495, "critic_loss": 90.94209296035767, "q1": 439.4045941467285, "q2": 439.40601461791994, "actor_loss": -0.9673354516029358, "bc_loss": 0.027613750465214252, "q_term": 0.9992982110977173}
+{"kind": "episode", "step": 174242, "n_terminations": 263, "episode": 326, "ret": 5012.148699967926, "length": 879, "terminated": true}
+{"kind": "episode", "step": 174818, "n_terminations": 264, "episode": 327, "ret": 3164.5210168453173, "length": 576, "terminated": true}
+{"kind": "train", "step": 175000, "n_terminations": 264, "bc_weight": 1.15, "sps": 210.55867700421118, "critic_loss": 91.98090544128418, "q1": 439.47770886230467, "q2": 439.4763678588867, "actor_loss": -0.9676026678085328, "bc_loss": 0.027567496083676816, "q_term": 0.9993740948438644}
+{"kind": "episode", "step": 175520, "n_terminations": 265, "episode": 328, "ret": 3434.775039457891, "length": 702, "terminated": true}
+{"kind": "episode", "step": 175847, "n_terminations": 266, "episode": 329, "ret": 1556.9330328286683, "length": 327, "terminated": true}
+{"kind": "train", "step": 176000, "n_terminations": 266, "bc_weight": 1.145, "sps": 213.55666802221705, "critic_loss": 92.74446984863282, "q1": 439.119216217041, "q2": 439.11918481445315, "actor_loss": -0.9675066460371018, "bc_loss": 0.027721355028450488, "q_term": 0.9993168617486954}
+{"kind": "episode", "step": 176847, "n_terminations": 266, "episode": 330, "ret": 5541.487548292229, "length": 1000, "terminated": false}
+{"kind": "train", "step": 177000, "n_terminations": 266, "bc_weight": 1.1400000000000001, "sps": 201.8229828920504, "critic_loss": 90.68701055908203, "q1": 439.00864379882813, "q2": 439.0072496948242, "actor_loss": -0.9679832358360291, "bc_loss": 0.027441125839948653, "q_term": 0.9993345199823379}
+{"kind": "episode", "step": 177847, "n_terminations": 266, "episode": 331, "ret": 5592.884976435794, "length": 1000, "terminated": false}
+{"kind": "train", "step": 178000, "n_terminations": 266, "bc_weight": 1.135, "sps": 211.7508990304642, "critic_loss": 92.44453457260131, "q1": 439.13635400390626, "q2": 439.1371416625976, "actor_loss": -0.9678395756483078, "bc_loss": 0.02768774900957942, "q_term": 0.9993344165086746}
+{"kind": "episode", "step": 178344, "n_terminations": 267, "episode": 332, "ret": 2526.6074803332094, "length": 497, "terminated": true}
+{"kind": "episode", "step": 178880, "n_terminations": 268, "episode": 333, "ret": 2879.986912740168, "length": 536, "terminated": true}
+{"kind": "train", "step": 179000, "n_terminations": 268, "bc_weight": 1.13, "sps": 207.65827213411634, "critic_loss": 87.52462885665894, "q1": 438.66443377685545, "q2": 438.6646174621582, "actor_loss": -0.9681270040273666, "bc_loss": 0.027584727954119443, "q_term": 0.9993665413856506}
+{"kind": "episode", "step": 179788, "n_terminations": 269, "episode": 334, "ret": 4962.370947434785, "length": 908, "terminated": true}
+{"kind": "train", "step": 180000, "n_terminations": 269, "bc_weight": 1.125, "sps": 205.86366579705307, "critic_loss": 86.57033054733276, "q1": 438.85307528686525, "q2": 438.8507290649414, "actor_loss": -0.968418535232544, "bc_loss": 0.027464538753032685, "q_term": 0.9993847293853759}
+{"kind": "eval", "step": 180000, "n_terminations": 269, "mean_return": 3775.0170811506664, "std_return": 1557.4721468419436, "returns": [3433.5831905786226, 2960.010772139972, 2244.4584843190296, 2351.7088806910697, 2910.3387780863845, 6018.525611555096, 3102.41652540582, 1864.2881062964639, 4228.261539924783, 5559.977200725425, 3000.6925931478745, 1897.5535136360718, 1958.8525803864657, 5883.120236928897, 5906.7665183271965, 5928.302616928808, 3013.0986650790483, 2286.3198350151133, 5954.430637631918, 4997.635336209263]}
+{"kind": "episode", "step": 180250, "n_terminations": 270, "episode": 335, "ret": 2271.1160182158524, "length": 462, "terminated": true}
+{"kind": "train", "step": 181000, "n_terminations": 270, "bc_weight": 1.12, "sps": 136.8245130000616, "critic_loss": 87.13154908752442, "q1": 438.6717568969727, "q2": 438.669995880127, "actor_loss": -0.9685712829828262, "bc_loss": 0.02735814031586051, "q_term": 0.9992805037498474}
+{"kind": "episode", "step": 181250, "n_terminations": 270, "episode": 336, "ret": 4549.5456077228855, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 181640, "n_terminations": 271, "episode": 337, "ret": 1889.2871754618204, "length": 390, "terminated": true}
+{"kind": "train", "step": 182000, "n_terminations": 271, "bc_weight": 1.115, "sps": 217.35114792627365, "critic_loss": 83.04526277160645, "q1": 438.63561697387695, "q2": 438.6342180480957, "actor_loss": -0.9688608862161636, "bc_loss": 0.02737312513962388, "q_term": 0.9994502620697021}
+{"kind": "episode", "step": 182051, "n_terminations": 272, "episode": 338, "ret": 1849.1496145259873, "length": 411, "terminated": true}
+{"kind": "episode", "step": 182515, "n_terminations": 273, "episode": 339, "ret": 2306.2549968130825, "length": 464, "terminated": true}
+{"kind": "episode", "step": 182530, "n_terminations": 274, "episode": 340, "ret": 1.7107675258054433, "length": 15, "terminated": true}
+{"kind": "train", "step": 183000, "n_terminations": 274, "bc_weight": 1.1099999999999999, "sps": 209.73453752435975, "critic_loss": 89.2986849899292, "q1": 438.4257027893066, "q2": 438.4256627197266, "actor_loss": -0.9686694904565811, "bc_loss": 0.027524907540529966, "q_term": 0.9992908545732498}
+{"kind": "episode", "step": 183530, "n_terminations": 274, "episode": 341, "ret": 5776.326071567451, "length": 1000, "terminated": false}
+{"kind": "train", "step": 184000, "n_terminations": 274, "bc_weight": 1.105, "sps": 209.1166871297659, "critic_loss": 88.74566160583495, "q1": 438.2048983764648, "q2": 438.20492816162107, "actor_loss": -0.9690311461687088, "bc_loss": 0.02734846619516611, "q_term": 0.9993193891048432}
+{"kind": "episode", "step": 184530, "n_terminations": 274, "episode": 342, "ret": 5141.969228397855, "length": 1000, "terminated": false}
+{"kind": "train", "step": 185000, "n_terminations": 274, "bc_weight": 1.1, "sps": 211.3884239307817, "critic_loss": 86.135188747406, "q1": 438.3621922607422, "q2": 438.3624139099121, "actor_loss": -0.9688283392190933, "bc_loss": 0.027669719129800797, "q_term": 0.9993341190814972}
+{"kind": "episode", "step": 185432, "n_terminations": 275, "episode": 343, "ret": 4439.433860570232, "length": 902, "terminated": true}
+{"kind": "episode", "step": 185934, "n_terminations": 276, "episode": 344, "ret": 2286.156903908504, "length": 502, "terminated": true}
+{"kind": "train", "step": 186000, "n_terminations": 276, "bc_weight": 1.095, "sps": 210.06929279994358, "critic_loss": 83.42520223999023, "q1": 437.82952856445314, "q2": 437.8283782653809, "actor_loss": -0.9691855182647705, "bc_loss": 0.027482866045087574, "q_term": 0.9993481293916703}
+{"kind": "episode", "step": 186265, "n_terminations": 277, "episode": 345, "ret": 1586.0812470675992, "length": 331, "terminated": true}
+{"kind": "train", "step": 187000, "n_terminations": 277, "bc_weight": 1.0899999999999999, "sps": 208.10904560239754, "critic_loss": 85.28115555572509, "q1": 437.72833508300783, "q2": 437.7299146118164, "actor_loss": -0.9692676690816879, "bc_loss": 0.027419027268886568, "q_term": 0.9992229341268539}
+{"kind": "episode", "step": 187265, "n_terminations": 277, "episode": 346, "ret": 5728.937775438916, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 187282, "n_terminations": 278, "episode": 347, "ret": 2.9315154622321176, "length": 17, "terminated": true}
+{"kind": "episode", "step": 187634, "n_terminations": 279, "episode": 348, "ret": 1762.1006857498994, "length": 352, "terminated": true}
+{"kind": "train", "step": 188000, "n_terminations": 279, "bc_weight": 1.085, "sps": 208.32165313352857, "critic_loss": 84.61532180404663, "q1": 438.192878326416, "q2": 438.19105072021483, "actor_loss": -0.9692670390605926, "bc_loss": 0.02761446822807193, "q_term": 0.9992972948551178}
+{"kind": "episode", "step": 188281, "n_terminations": 280, "episode": 349, "ret": 3560.0630090903715, "length": 647, "terminated": true}
+{"kind": "train", "step": 189000, "n_terminations": 280, "bc_weight": 1.08, "sps": 201.00942164569832, "critic_loss": 87.8072741355896, "q1": 438.0026144104004, "q2": 438.0018931884766, "actor_loss": -0.9695203877687454, "bc_loss": 0.02764630564674735, "q_term": 0.9994474897384643}
+{"kind": "episode", "step": 189281, "n_terminations": 280, "episode": 350, "ret": 5725.760908316399, "length": 1000, "terminated": false}
+{"kind": "train", "step": 190000, "n_terminations": 280, "bc_weight": 1.075, "sps": 206.80397902644887, "critic_loss": 86.9184515914917, "q1": 437.68070574951173, "q2": 437.68038833618164, "actor_loss": -0.9695821930170059, "bc_loss": 0.027605193782597782, "q_term": 0.9993264731168747}
+{"kind": "episode", "step": 190281, "n_terminations": 280, "episode": 351, "ret": 5457.981119479216, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 190294, "n_terminations": 281, "episode": 352, "ret": 0.525781278673341, "length": 13, "terminated": true}
+{"kind": "episode", "step": 190682, "n_terminations": 282, "episode": 353, "ret": 1942.8372339397197, "length": 388, "terminated": true}
+{"kind": "episode", "step": 190697, "n_terminations": 283, "episode": 354, "ret": 1.4125629985962893, "length": 15, "terminated": true}
+{"kind": "train", "step": 191000, "n_terminations": 283, "bc_weight": 1.0699999999999998, "sps": 208.58524159994272, "critic_loss": 85.48631544494629, "q1": 437.8817073669434, "q2": 437.88139727783204, "actor_loss": -0.9697830226421357, "bc_loss": 0.027538953088223933, "q_term": 0.9993183339834213}
+{"kind": "episode", "step": 191400, "n_terminations": 284, "episode": 355, "ret": 3640.935744318326, "length": 703, "terminated": true}
+{"kind": "train", "step": 192000, "n_terminations": 284, "bc_weight": 1.065, "sps": 207.75616325855347, "critic_loss": 86.74629357528687, "q1": 437.7268556518555, "q2": 437.7267547302246, "actor_loss": -0.9700450054407119, "bc_loss": 0.027393018763512373, "q_term": 0.9992869197130203}
+{"kind": "episode", "step": 192400, "n_terminations": 284, "episode": 356, "ret": 5797.920021683545, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 192856, "n_terminations": 285, "episode": 357, "ret": 2306.3030896730634, "length": 456, "terminated": true}
+{"kind": "train", "step": 193000, "n_terminations": 285, "bc_weight": 1.06, "sps": 200.23375142585792, "critic_loss": 89.14970401382446, "q1": 437.6973868408203, "q2": 437.6998465881348, "actor_loss": -0.97013833963871, "bc_loss": 0.02754482689127326, "q_term": 0.9994046343564987}
+{"kind": "episode", "step": 193521, "n_terminations": 286, "episode": 358, "ret": 3220.8642126607488, "length": 665, "terminated": true}
+{"kind": "train", "step": 194000, "n_terminations": 286, "bc_weight": 1.0550000000000002, "sps": 209.46690840012792, "critic_loss": 86.64639192581177, "q1": 437.65424447631835, "q2": 437.65328536987306, "actor_loss": -0.9705366880893708, "bc_loss": 0.027267381619662048, "q_term": 0.9993715398311614}
+{"kind": "episode", "step": 194521, "n_terminations": 286, "episode": 359, "ret": 5767.346547238805, "length": 1000, "terminated": false}
+{"kind": "train", "step": 195000, "n_terminations": 286, "bc_weight": 1.05, "sps": 195.8516179911367, "critic_loss": 88.14242628479003, "q1": 437.69504348754884, "q2": 437.69287496948243, "actor_loss": -0.970422739982605, "bc_loss": 0.02744825690239668, "q_term": 0.9993119722604752}
+{"kind": "episode", "step": 195521, "n_terminations": 286, "episode": 360, "ret": 5772.260621650244, "length": 1000, "terminated": false}
+{"kind": "train", "step": 196000, "n_terminations": 286, "bc_weight": 1.045, "sps": 152.27734338353886, "critic_loss": 85.10834590148926, "q1": 437.816533203125, "q2": 437.81907067871094, "actor_loss": -0.9706037446260453, "bc_loss": 0.027446272529661656, "q_term": 0.9993533228635788}
+{"kind": "episode", "step": 196521, "n_terminations": 286, "episode": 361, "ret": 5482.935312927376, "length": 1000, "terminated": false}
+{"kind": "train", "step": 197000, "n_terminations": 286, "bc_weight": 1.04, "sps": 206.0899135487467, "critic_loss": 83.65319038009643, "q1": 437.78311294555664, "q2": 437.7813169250488, "actor_loss": -0.9707881774902344, "bc_loss": 0.02740539340674877, "q_term": 0.9993581813573837}
+{"kind": "episode", "step": 197521, "n_terminations": 286, "episode": 362, "ret": 5946.13464127736, "length": 1000, "terminated": false}
+{"kind": "episode", "step": 197979, "n_terminations": 287, "episode": 363, "ret": 2278.7342858816787, "length": 458, "terminated": true}
+{"kind": "train", "step": 198000, "n_terminations": 287, "bc_weight": 1.0350000000000001, "sps": 210.53433646961918, "critic_loss": 80.81571546554565, "q1": 438.11277374267576, "q2": 438.11306497192385, "actor_loss": -0.9708597718477249, "bc_loss": 0.027463742285966875, "q_term": 0.9993534623384476}
+{"kind": "episode", "step": 198747, "n_terminations": 288, "episode": 364, "ret": 4248.130822898686, "length": 768, "terminated": true}
+{"kind": "train", "step": 199000, "n_terminations": 288, "bc_weight": 1.03, "sps": 215.84710322430277, "critic_loss": 85.91199717712402, "q1": 437.89417752075195, "q2": 437.8932097167969, "actor_loss": -0.9710951752662659, "bc_loss": 0.02737514340505004, "q_term": 0.9993599306344986}
+{"kind": "episode", "step": 199747, "n_terminations": 288, "episode": 365, "ret": 4529.677262826581, "length": 1000, "terminated": false}
+{"kind": "train", "step": 200000, "n_terminations": 288, "bc_weight": 1.025, "sps": 210.9633859694267, "critic_loss": 83.8636012840271, "q1": 437.43413259887694, "q2": 437.4349276428223, "actor_loss": -0.971010214805603, "bc_loss": 0.02755680751428008, "q_term": 0.9993243445158004}
+{"kind": "eval", "step": 200000, "n_terminations": 288, "mean_return": 4358.858509253118, "std_return": 1560.6231483206382, "returns": [3924.5522497621614, 5376.695628768159, 2110.709123434097, 5793.0629372099165, 3535.2864665150246, 5955.929440933367, 5869.726821908113, 3182.990274654243, 2554.049421833528, 1974.524799287388, 5927.883281664841, 4302.006123721345, 4982.040915324791, 6001.453920672936, 5950.635098451698, 1996.3894873891777, 1674.502502093281, 5988.114753204604, 5248.515605597222, 4828.101332636476]}
