@@ -25,7 +25,6 @@
   window $E$ episodes $\times$ $H$ samples; takeover length $k$
 \Statex \textbf{Score:} $q(s) \coloneqq \min_{j} Q_{\phi_j}\big(s, \pith(s)\big)$
 \State $\Don \gets \emptyset$;\; $\mathcal{W} \gets \emptyset$;\; $\tau \gets -\infty$
-  \Comment{no alarms until $\mathcal{W}$ holds $E$ episodes}
 \For{episode $= 1, 2, \dots$}
   \State $s_0 \sim \rho_0$;\; $R \gets \emptyset$;\; $n \gets 0$;\; $c \gets 0$
     \Comment{reservoir, \#decision points, expert steps left}
