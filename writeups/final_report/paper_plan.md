@@ -37,8 +37,8 @@ If over budget, cut first: the cumulative-terminations panels (move to appendix)
 - Idea: Q-switch — learner's own critic scores its action; when the score falls below an adaptive,
   conformally calibrated threshold, a budgeted expert takes over for k steps; all transitions
   go to one replay buffer, and fine-tuning is TD3+BC with annealed BC weight.
-- Headline: Ant — reach return 4000 with **57 ± 25 vs 235 ± 44** online terminations (−76%);
-  Walker2d — **96 ± 14 vs 139 ± 23** (−31%). 5 seeds each.
+- Headline: Ant — reach return 4000 with **57 ± 24 vs 235 ± 44** online terminations (−76%);
+  Walker2d — **86 ± 12 vs 139 ± 23** (−38%). 5 seeds each.
 - One clause on the expert-share caveat (see Open issue B) once its framing is settled.
 
 ## 1 Introduction
@@ -54,7 +54,7 @@ If over budget, cut first: the cumulative-terminations panels (move to appendix)
 5. Contributions (bullets):
    - Q-switch: a gating rule that needs no extra networks and uses an episode-aware, re-scored, weighted conformal quantile of the learner's own Q.
    - An evaluation protocol that measures cost in online terminations ("cost to reach return R").
-   - On Ant and Walker2d, it matches baseline return with 76% / 31% fewer terminations.
+   - On Ant and Walker2d, it matches baseline return with 76% / 38% fewer terminations.
 - **Fig. 1** (poster p.1 schematic, `p1_5_Image10.jpg`; regenerate as vector if possible): Q trace,
   threshold τ, alarm → k-step expert takeover → handback, counterfactual failure. Half-width wrapfigure
   or full-width short strip.
@@ -127,8 +127,8 @@ recover. Its own training cost is discussed in §6.
   terminations, cumulative terminations vs. env steps (poster p.6). If space is tight, keep 2 columns and move panel 3 to the appendix.
 - **Table 1**: cost to reach 4000, Ant and Walker2d merged (poster p.7–8, `notes/cost_to_4000.tex`):
   seeds reaching, alarms, expert steps, env steps, online terminations.
-- Text: Ant needs 76% fewer terminations and 54% fewer env steps. Walker2d with α = 0.10 needs 31% fewer
-  terminations. Walker2d with α = 0.05 gives no gain (151 vs 139), which suggests too few early alarms: discuss honestly.
+- Text: Ant needs 76% fewer terminations and 54% fewer env steps. Walker2d with α = 0.10 needs 38% fewer
+  terminations. Walker2d with α = 0.05: 118 ± 52 vs 139 (smaller gain, high variance).
 
 ### 5.3 Analysis (pick what fits, ~0.4 page)
 - α ablation (0.10 vs 0.05) → the initial alarm rate matters more than the final one.

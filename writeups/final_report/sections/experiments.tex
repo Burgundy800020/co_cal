@@ -79,7 +79,7 @@ including those that occur while the expert is in control. The target return is 
 
 \Cref{fig:main} and \cref{tab:cost} show the main results. On \textbf{Ant}, Q-switch with $\alpha = 0.10 \to 0.01$
 reaches a return of 4000 with $57 \pm 24$ online terminations, compared with $235 \pm 44$ for the O2O baseline
-(76\% fewer). It also needs fewer environment steps ($68$k vs.\ $148$k). The return curves show why. With the expert
+(76\% fewer). It also needs fewer environment steps ($68$k vs.\ $148$k). With the expert
 catching many early falls, the learner jumps to $\sim$3500 within the first 20k steps, while the baseline needs
 more than 100k steps to get there. At the end of training, both methods reach the same return (Q-switch
 $4310 \pm 297$ at 160k steps, baseline $4313 \pm 159$ at 200k), so the intervention does not limit final performance. The

@@ -44,16 +44,38 @@
 \maketitle
 
 \begin{abstract}
-% TODO
+Offline-to-online reinforcement learning improves pretrained policies with online interaction, but on real
+systems each online failure, such as a robot fall, is costly. We propose \emph{Q-switch}, which lets a budgeted expert
+take over for a few steps whenever the learner's own critic rates its action as unusually poor. Because the
+critic's scale drifts during fine-tuning, the threshold is a weighted conformal quantile of recent scores,
+re-scored with the current critic, so that alarms fire at a target rate. On Ant and Walker2d, Q-switch reaches a return of 4000 with 76\% and 38\% fewer online
+terminations than standard fine-tuning, although the expert interventions need to be long enough to allow for recovery
+in these environments.
+Future work can explore whether shorter interventions suffice in other environments. 
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-% TODO
+Offline-to-online (O2O) RL pretrains a policy on logged data and then fine-tunes it
+online~\cite{fujimoto2021minimalist,ball2023efficient}. Such methods count cost in environment steps, but on
+a physical robot the dominant cost is \emph{failure}: each fall risks damage and requires a reset. Failures
+are most frequent early in fine-tuning, when the policy is weakest. Limited help is often available, e.g.\ from a teleoperator or a safety controller. ThriftyDAgger~\cite{hoque2021thriftydagger} shows how to spend
+such a budget in imitation learning. We bring this idea to RL fine-tuning.
 
-\section{Related Work}
-\label{sec:related}
-% TODO
+Our key observation is that, with a survival bonus, a termination cuts off all future reward, so the learner's own
+value estimate $Q(s, \pi(s))$ drops before a fall. A low $Q$ can therefore trigger an expert takeover with no extra
+network. The difficulty is that the scale of $Q$ drifts strongly during fine-tuning, so any fixed threshold goes stale.
+
+Our contributions are:
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=2pt]
+  \item \textbf{Q-switch}, a gating rule whose threshold is a weighted conformal quantile of the learner's own $Q$,
+  re-scored over a window of recent episodes and tuned to a target alarm rate (\cref{sec:method}).
+  \item An evaluation protocol that measures cost in online terminations: the cost to reach a target return (\cref{sec:setup}).
+  \item Experiments on Ant and Walker2d, where Q-switch reaches a return of 4000 with 76\% and 38\% fewer
+  terminations than O2O fine-tuning, without lowering final return (\cref{sec:experiments}).
+\end{itemize}
+
+\input{sections/related}
 
 \input{sections/setup}
 

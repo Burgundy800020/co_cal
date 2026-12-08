@@ -1,0 +1,26 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Offline-to-online RL.}
+Offline RL methods constrain the policy to stay close to the data, either with an explicit behaviour-cloning
+term, as in TD3+BC~\cite{fujimoto2021minimalist}, or implicitly, as in AWAC~\cite{nair2020awac} and
+IQL~\cite{kostrikov2022iql}. Fine-tuning such a policy online is hard because the constraint that made it safe
+offline slows improvement online. Lowering the constraint too early can also cause a drop in performance. Remedies include balanced
+replay with pessimistic Q-ensembles~\cite{lee2022offline}, calibrated conservative pretraining~\cite{nakamoto2023calql},
+and RLPD's symmetric sampling of offline and online data~\cite{ball2023efficient}. These methods measure efficiency in
+environment steps and treat every failure as free. Our fine-tuning backbone combines TD3+BC with annealed BC weight
+and symmetric sampling (\cref{sec:backbone}). 
+
+\textbf{Interactive imitation learning with gated interventions.}
+DAgger~\cite{ross2011reduction} corrects compounding errors by asking an expert to label every state the learner
+visits. Later work lets the expert act only when needed. In HG-DAgger~\cite{kelly2019hgdagger}, a human
+decides when to take over. SafeDAgger~\cite{zhang2017safedagger} learns to predict when the learner will deviate from the
+expert, and EnsembleDAgger~\cite{menda2019ensembledagger} hands over control when an ensemble of policies disagrees.
+ThriftyDAgger~\cite{hoque2021thriftydagger} switches to the human when a state is
+\emph{novel}, measured by ensemble disagreement, or \emph{risky}, measured by a separately trained Q-function of task success.
+The thresholds are quantiles of past scores, chosen so that a target rate of interventions is met.
+Q-switch uses the same budget-by-quantile idea. However, the learner is trained by RL on the task reward,
+not by imitation, so the expert supplies far fewer interventions. Furthermore, we propose two tricks that significantly improves  
+performance: (i) random sampling of steps within recent episodes, which achieves 
+low memory cost, mitigates distributional shift and temporal correlation. (ii) rescoring states with the updated critic to mitigate Q-value drift.
+

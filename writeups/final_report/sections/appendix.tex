@@ -7,10 +7,7 @@ settings shared by all stages: discount $\gamma = 0.99$, target update rate $0.0
 (clipped at $0.5$), and actor updates every 2 critic updates. Batch size is 256 throughout. Everything runs on CPU.
 
 \paragraph{Expert checkpoints.}
-Both environments use seed-2 O2O policies followed by the recovery fine-tuning listed below.
-For Ant, we initialise the expert from the seed-2 O2O baseline run. For Walker2d, we initialise it from
-a separate O2O run trained from the same offline checkpoint as the learners, for 200k environment steps
-at a learning rate of $10^{-4}$ with $\beta=2.0 \to 1.0$ over 200k steps.
+Both environments use O2O policies followed by the recovery fine-tuning listed below.
 
 \begin{table}[ht]
   \caption{Hyperparameters. $c$ is the TD3+BC normalisation constant of \cref{eq:td3bc}, and $\beta$ the BC weight
