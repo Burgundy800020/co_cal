@@ -1,0 +1,26 @@
+\section{Problem Setup}
+\label{sec:setup}
+
+We consider an episodic MDP $(\mathcal{S}, \mathcal{A}, P, r, \gamma, \rho_0)$ with a set of failure states
+$\mathcal{S}_{\mathrm{fail}} \subset \mathcal{S}$. An episode ends with a \emph{termination} when it enters
+$\mathcal{S}_{\mathrm{fail}}$ (e.g., the robot falls), or with a \emph{truncation} at a fixed time limit.
+Only terminations count as failures, and only they stop bootstrapping.
+
+\textbf{Starting point.}
+We are given an offline dataset $\Doff$ collected by a suboptimal behaviour policy, and a learner
+$(\pith, Q_{\phi_1}, Q_{\phi_2})$ pretrained on it offline. The learner then continues to train online.
+
+\textbf{Expert access.}
+At any step, the learner may hand control to an expert $\piE$. The expert's actions are executed in the
+environment, and the resulting transitions $(s, a, r, s')$ are logged like any other. The expert is never asked to
+label states it does not control. This is the access model of interactive takeovers~\cite{kelly2019hgdagger,hoque2021thriftydagger}
+and human-intervention RL~\cite{saunders2018trial,luo2024rlif},
+not the labelling oracle of DAgger~\cite{ross2011reduction}.
+
+\textbf{Cost and objective.}
+The primary cost is the number of \emph{online terminations} during training, $C(t)$, counted over all training
+episodes no matter who was in control when the failure occurred. As secondary costs, we report environment steps and
+expert usage (alarms and expert-controlled steps). 
+ The goal is to reach a target evaluation return $R^\star$ with as few
+terminations as possible. Our headline metric is therefore the \emph{cost to reach $R^\star$}: the value of $C$ at the first
+evaluation whose mean return is at least $R^\star$. We also show the full curve of evaluation return versus $C$.

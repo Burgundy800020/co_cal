@@ -1,0 +1,139 @@
+\section{Method}
+\label{sec:method}
+
+Q-switch adds an intervention channel to a standard offline-to-online fine-tuning loop. At each step, the
+learner's own critic scores the action the learner is about to take. If the score falls below an adaptive
+threshold $\tau$, the expert takes over for $k$ steps (\cref{alg:qswitch}).
+
+\subsection{Fine-tuning backbone}
+\label{sec:backbone}
+The learner is fine-tuned with TD3+BC~\cite{fujimoto2021minimalist}. Its critics use the clipped double-Q target of TD3~\cite{fujimoto2018addressing}, and its actor minimises
+\begin{equation}
+  \mathcal{L}(\theta) = \mathbb{E}_{(s,a)\sim\mathcal{B}}\big[-\lambda\, Q_{\phi_1}(s, \pith(s)) + \beta(t)\,\|\pith(s) - a\|^2\big],
+  \label{eq:td3bc}
+\end{equation}
+where $\lambda = c / \mathbb{E}_{\mathcal{B}}|Q_{\phi_1}(s, \pith(s))|$ normalises the scale of the $Q$ term, and the
+BC weight $\beta(t)$ is annealed linearly during fine-tuning. Following RLPD~\cite{ball2023efficient},
+each batch $\mathcal{B}$ is drawn half from $\Doff$ and half from the online buffer $\Don$. Optimisers are
+re-initialised, and during the first few thousand steps only the critic is updated, so that it can adapt to
+online data before it steers the actor. Expert transitions are stored in the same $\Don$ as the learner's.
+There is no separate imitation loss on them. Their actions do, however, enter both the critic targets and the BC
+term of \cref{eq:td3bc}, which is why it is possible for expert data to make up a significant share of the supervision
+(\cref{sec:limitations}). The O2O baseline uses exactly this loop, with no expert.
+
+\subsection{Score: the learner's own value estimate}
+\label{sec:score}
+We score a state by the value of the learner's \emph{deterministic} action under the pessimistic twin critic,
+\begin{equation}
+  q(s) \coloneqq \min_{j \in \{1,2\}} Q_{\phi_j}\big(s, \pith(s)\big).
+  \label{eq:score}
+\end{equation}
+This judges the policy, not its exploration noise, and the minimum guards against overestimation in unfamiliar
+states. In locomotion tasks with a survival bonus, $q$ carries a failure signal without a separate failure model.
+A mathematical explanation is that a termination cuts off all future reward, so for example with $\gamma = 0.99$ a fall 50 steps ahead already removes
+$\gamma^{50} \approx 60\%$ of the survival bonus's contribution to $Q$.
+
+\subsection{Adaptive threshold}
+\label{sec:threshold}
+
+\begin{wrapfigure}{r}{0.42\linewidth}
+  \vspace{-1.2em}
+  \centering
+  \includegraphics[width=\linewidth]{figures/q_drift.png}
+  \vspace{-1.6em}
+  \caption{Mean critic value on training batches during one Q-switch run on Ant. The scale of $Q$
+  rises by $\sim$75\% during fine-tuning, so a fixed threshold would go stale.}
+  \label{fig:qdrift}
+  \vspace{-1em}
+\end{wrapfigure}
+
+A fixed threshold on $q$ fails because the scale of $Q$ drifts strongly during fine-tuning (\cref{fig:qdrift}).
+We therefore set $\tau$ to a low quantile of recent scores, chosen so that alarms fire at a target rate $\alpha(t)$.
+The design is set by three questions: which states to calibrate on, how many, and with which critic.
+
+\textbf{Calibration population.}
+A \emph{decision point} is a step at which the learner is in control and could raise an alarm. Steps inside a takeover
+are excluded, and so are the first $m$ steps of each episode: the robot starts at rest, where $Q$ is low but the robot is not at risk.
+We calibrate on decision points of the deployed, mixed learner--expert controller, including those
+where an alarm fired. This is the population on which alarms are later tested, so calibration and test match even
+though takeovers change which states are visited.
+
+\textbf{Episode window.}
+States within one episode are strongly correlated, so the effective sample size is closer to the number of
+episodes than to the number of states. The window $\mathcal{W}$ therefore holds the last $E$ completed
+episodes. During episode $i$, reservoir sampling~\cite{vitter1985reservoir} keeps a uniform sample $R_i$ of at most $H$ of its $n_i$ decision
+points. Sampling uniformly within an episode keeps its contribution representative of all its states; keeping
+only the last $H$ steps would over-represent the moments just before a fall. Each sampled state stands for
+$n_i / |R_i|$ decision points and gets that weight, so a short, crashing episode does not count as much as a
+long one.
+
+\textbf{Re-scoring and conformal quantile.}
+Whenever an episode is added to the window, every stored state is re-scored with the \emph{current} critic and
+policy. This removes the scale drift up to one episode of training. Let $r_i = -q(s_i)$ be the
+nonconformity scores of the $N$ window states, with weights $w_i$ and mean weight $\bar w$. Following weighted split
+conformal prediction~\cite{vovk2005algorithmic,tibshirani2019conformal,angelopoulos2023gentle}, we set
+\begin{equation}
+  \tau = -r^\star, \qquad
+  r^\star = \min\Big\{ r_j : \textstyle\sum_{i:\, r_i \le r_j} w_i \;\ge\; (1-\alpha(t)) \big(\sum_{i=1}^{N} w_i + \bar w\big) \Big\},
+  \label{eq:tau}
+\end{equation}
+and raise an alarm at decision point $s$ iff $q(s) < \tau$. The extra $\bar w$ is the weight of the test point.
+With equal weights, \cref{eq:tau} reduces to the usual finite-sample-corrected rank $\lceil (N+1)(1-\alpha) \rceil$.
+If the test decision point were exchangeable with the window, the alarm probability would be at most $\alpha(t)$.
+
+\textbf{Alarm-rate schedule.}
+Failures concentrate early in fine-tuning, when the policy is weakest. We therefore anneal $\alpha(t)$ linearly
+from $\alpha_0$ to $\alpha_1 < \alpha_0$ over training, which puts more expert help where failures are most
+frequent.
+
+\subsection{Takeover and handback}
+\label{sec:takeover}
+An alarm hands control to $\piE$ for $k$ consecutive steps, or until the episode ends. Control then returns to the
+learner, and its next step is a decision point again. An alarm rate $\alpha$ per decision point
+puts a fraction $\alpha k / (1 - \alpha + \alpha k)$ of all steps under expert control. A long takeover makes this
+fraction large even when alarms are rare: for $\alpha = 0.04$ and $k = 15$ it is 38\%. We use a fixed $k$ that is
+long enough to recover a falling robot in the specific environment (\cref{sec:limitations}).
+
+\subsection{Expert}
+\label{sec:expert}
+The expert stands in for a human operator who knows how to recover the robot from the learner's mistakes. We start
+from the policy obtained by unlimited-budget O2O fine-tuning and continue to train it online with recovery-oriented
+resets. We roll out the offline learner and record the simulator states visited 5--50 steps before each of its
+terminations. Half of the expert's training episodes then start from such states, so that, like a recovery
+policy~\cite{thananjeyan2021recovery}, the expert learns to bring the robot back from near-failure states.
+On Ant, the expert survives the next 100 steps from 90\% of held-out pre-failure states, but
+only from 69\% of those within 10 steps of the fall. 
+% TODO(walker): how the Walker2d expert was obtained (same recipe?) once those runs are promoted.
+
+\begin{algorithm}[t]
+\caption{Q-switch: offline-to-online fine-tuning with budgeted expert takeovers}
+\label{alg:qswitch}
+\begin{algorithmic}[1]
+\Require offline data $\Doff$; offline-pretrained learner $(\pith, Q_{\phi_1}, Q_{\phi_2})$; expert $\piE$;
+  alarm-rate schedule $\alpha(t)$; BC-weight schedule $\beta(t)$;
+  window sizes $E, H$; burn-in $m$; takeover length $k$
+\State $\Don \gets \emptyset$;\; $\mathcal{W} \gets \emptyset$;\; $\tau \gets -\infty$
+\For{episode $= 1, 2, \dots$}
+  \State $s_0 \sim \rho_0$;\; $R \gets \emptyset$;\; $n \gets 0$;\; $c \gets 0$
+    \Comment{reservoir, \#decision points, expert steps left}
+  \For{$h = 0, 1, \dots$ until the episode ends}
+    \If{$c = 0$ \textbf{and} $h \ge m$} \Comment{decision point}
+      \State add $s_h$ to $R$ by reservoir sampling ($|R| \le H$);\; $n \gets n + 1$
+      \If{$q(s_h) < \tau$} $c \gets k$ \Comment{alarm, \cref{eq:score}}
+      \EndIf
+    \EndIf
+    \If{$c > 0$}
+      \State $a_h \gets \piE(s_h)$;\; $c \gets c - 1$ \Comment{expert takeover}
+    \Else
+      \State $a_h \gets \pith(s_h) + \epsilon$,\; $\epsilon \sim \mathcal{N}(0, \sigma^2 I)$
+    \EndIf
+    \State execute $a_h$; add $(s_h, a_h, r_h, s_{h+1})$ to $\Don$
+    \State TD3+BC update (\cref{eq:td3bc}) on a batch drawn half from $\Doff$, half from $\Don$
+  \EndFor
+  \State add $(R, n)$ to $\mathcal{W}$, keeping the last $E$ episodes
+  \If{$|\mathcal{W}| = E$} \Comment{re-score with the current critic}
+    \State $\tau \gets$ \cref{eq:tau} on $\{q(s) : s \in R_i,\ (R_i, n_i) \in \mathcal{W}\}$, weights $n_i / |R_i|$
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}

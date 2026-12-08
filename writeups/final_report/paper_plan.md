@@ -19,8 +19,8 @@ Sources: `writeups/project_poster.pdf` (text cache: `writeups/project_poster.txt
 | Title, abstract | 0.4 |
 | 1 Introduction (+ Fig. 1 schematic) | 0.9 |
 | 2 Related work | 0.5 |
-| 3 Problem setup | 0.35 |
-| 4 Method (+ Algorithm 1) | 1.5 |
+| 3 Problem setup | 0.4 (written) |
+| 4 Method (+ Algorithm 1) | 1.9 (written; budget was 1.5) |
 | 5 Experiments (+ Fig. 2, Table 1, small Fig. 3) | 1.9 |
 | 6 Limitations and future work | 0.6 (written, ~530 words) |
 | 7 Conclusion | 0.15 |

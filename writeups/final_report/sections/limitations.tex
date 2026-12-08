@@ -36,8 +36,5 @@ the expert's takeovers but exclude its transitions from the BC term.
 
 \textbf{Other limitations.}
 (i) All results are in simulation; transfer to physical robots is untested.
-(ii) The expert is not free. Ours is an O2O-fine-tuned policy that was further trained from near-failure states,
-which cost 164 additional online terminations on Ant. A real deployment would pay a similar cost in teleoperator
-time or data collection.
-(iii) We compare against an O2O baseline whose BC-weight schedule differs from ours
+(ii) We compare against an O2O baseline whose BC-weight schedule differs from ours
 (\cref{sec:experiments}); a baseline with a matched schedule is needed to fully isolate the expert's effect.

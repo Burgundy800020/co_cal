@@ -14,7 +14,18 @@
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
 \usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{wrapfig}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
 \usepackage[capitalise]{cleveref}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmiccomment[1]{\hfill$\triangleright$ #1}
+\newcommand{\Doff}{\mathcal{D}_{\mathrm{off}}}
+\newcommand{\Don}{\mathcal{D}_{\mathrm{on}}}
+\newcommand{\piE}{\pi_{E}}
+\newcommand{\pith}{\pi_\theta}
 
 \title{Learning with Fewer Falls: Offline-to-Online RL\\with Budgeted Expert Intervention}
 
@@ -42,13 +53,9 @@
 \label{sec:related}
 % TODO
 
-\section{Problem Setup}
-\label{sec:setup}
-% TODO
+\input{sections/setup}
 
-\section{Method}
-\label{sec:method}
-% TODO
+\input{sections/method}
 
 \section{Experiments}
 \label{sec:experiments}
