@@ -1,0 +1,43 @@
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\textbf{Expert actions carry much of the learning signal.}
+Alarms are rare, but each one is long. On Ant, Q-switch raises an alarm at only about 4\% ($\alpha = 0.10 \to 0.01$)
+or 2\% ($\alpha = 0.05 \to 0.01$) of decision points. However, each alarm hands control to the expert for $k = 15$ steps.
+By the time the learner first reaches a return of 4000, the expert has generated $40 \pm 7\%$ and $26 \pm 0.3\%$
+of the online transitions, respectively. These transitions share the replay buffer with the learner's and enter
+the BC term of the TD3+BC actor loss. So part of the improvement in \cref{tab:cost} is likely imitation of the expert,
+not RL fine-tuning made safer.
+% TODO(walker): add Walker2d k and expert fraction once those runs are promoted to results/.
+This also shapes how we compare to DAgger~\cite{ross2011reduction}, which reaches 4057 on Ant
+after 10k environment steps and only 19 terminations (one seed). DAgger has a stronger kind of expert access.
+The expert labels every state the learner visits, including states the expert never controls, and
+ThriftyDAgger~\cite{hoque2021thriftydagger} argues that such labels are impractical to collect from human supervisors.
+Q-switch only needs the expert to take control for short stretches. Still, Q-switch used about 29k expert-controlled
+steps before reaching 4000 at $\alpha = 0.10$, which is more expert data than DAgger's 10k labels. We therefore do not
+claim that Q-switch fails less than imitation learning given the same amount of expert data.
+
+\textbf{Why takeovers are long: recoverability.}
+The large $k$ is forced by the environments. In Ant and Walker2d, a robot that has started to fall needs
+many steps of corrective control to recover, and takeovers much shorter than 15 steps often hand an
+unrecoverable state back to the learner. Even with $k = 15$, most training terminations happen while the
+expert is acting: 86\% of them for $\alpha = 0.10$ and 83\% for $\alpha = 0.05$, summed over all Ant runs. The alarm
+often fires only once recovery is already hard. A low $Q$ value marks a state that is already bad, so it warns too late
+to allow short, early interventions.
+
+\textbf{Would Q-switch work with far less expert supervision?}
+Our experiments cannot separate the two ways the expert helps: by \emph{preventing} failures and by
+\emph{supplying demonstrations}. The open question is whether Q-switch still reduces terminations when the expert's
+share of transitions is an order of magnitude smaller. To answer it, we plan to evaluate Q-switch in environments
+where a failure can be averted within 1--3 steps (e.g., tasks where one corrective action steers away from
+a hazard). There, a short takeover suffices, the BC signal from expert steps becomes small, and fewer terminations
+can be credited to well-timed intervention, not to imitation. A complementary control experiment is to keep
+the expert's takeovers but exclude its transitions from the BC term.
+
+\textbf{Other limitations.}
+(i) All results are in simulation; transfer to physical robots is untested.
+(ii) The expert is not free. Ours is an O2O-fine-tuned policy that was further trained from near-failure states,
+which cost 164 additional online terminations on Ant. A real deployment would pay a similar cost in teleoperator
+time or data collection.
+(iii) We compare against an O2O baseline whose BC-weight schedule differs from ours
+(\cref{sec:experiments}); a baseline with a matched schedule is needed to fully isolate the expert's effect.

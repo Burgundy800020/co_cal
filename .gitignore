@@ -22,4 +22,5 @@ __pycache__/
 *.fdb_latexmk
 *.bbl
 *.blg
-writeups/**/main.pdf
+writeups/**/*.pdf
+writeups/**/*.txt
