@@ -91,8 +91,8 @@ frequent.
 An alarm hands control to $\piE$ for $k$ consecutive steps, or until the episode ends. Control then returns to the
 learner, and its next step is a decision point again. An alarm rate $\alpha$ per decision point
 puts a fraction $\alpha k / (1 - \alpha + \alpha k)$ of all steps under expert control. A long takeover makes this
-fraction large even when alarms are rare: for $\alpha = 0.04$ and $k = 15$ it is 38\%. We use a fixed $k$ that is
-long enough to recover a falling robot in the specific environment (\cref{sec:limitations}).
+fraction large even when alarms are rare: for $\alpha = 0.04$ and $k = 15$ it is 38\%. We use a fixed $k$
+to give the expert several consecutive actions to attempt a recovery (\cref{sec:limitations}).
 
 \subsection{Expert}
 \label{sec:expert}
@@ -101,9 +101,10 @@ from the policy obtained by unlimited-budget O2O fine-tuning and continue to tra
 resets. We roll out the offline learner and record the simulator states visited 5--50 steps before each of its
 terminations. Half of the expert's training episodes then start from such states, so that, like a recovery
 policy~\cite{thananjeyan2021recovery}, the expert learns to bring the robot back from near-failure states.
-On Ant, the expert survives the next 100 steps from 90\% of held-out pre-failure states, but
-only from 69\% of those within 10 steps of the fall. 
-% TODO(walker): how the Walker2d expert was obtained (same recipe?) once those runs are promoted.
+We use this protocol for both Ant and Walker2d (\cref{app:hparams}). On Ant, the expert survives the next
+100 steps from 90\% of held-out pre-failure states, and from 69\% of those within 10 steps of the fall.
+On Walker2d, 100-step survival on 200 held-out pre-failure states increases from 1.5\% before recovery
+fine-tuning to 4.5\% afterward. We freeze each expert during Q-switch training.
 
 \begin{algorithm}[t]
 \caption{Q-switch: offline-to-online fine-tuning with budgeted expert takeovers}

@@ -1,8 +1,8 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We ask three questions. (i) Does Q-switch reach the return of standard fine-tuning with fewer online
-terminations? (ii) Where in training are the terminations saved? 
+We ask two questions. (i) Does Q-switch reach the return of standard fine-tuning with fewer online
+terminations? (ii) Where in training are the terminations saved?
 
 \subsection{Setup}
 \label{sec:exp-setup}
@@ -17,17 +17,17 @@ datasets.
 We pretrain TD3+BC on each dataset (hyperparameters in \cref{app:hparams}). On purpose, the checkpoints are good enough to be worth fine-tuning but still fail
 often. At the start of fine-tuning, the Ant policy returns $601 \pm 62$. Individual episodes range from immediate
 falls to $\sim$5000, so the policy can do well but is inconsistent.
-% TODO(walker): starting return of the Walker2d checkpoint (~530 from the poster figure; confirm from runs).
+The Walker2d policy starts at $529 \pm 47$ across the five online seeds.
 
 \textbf{Candidates.}
-All online methods start from the same offline checkpoint, re-initialise their optimisers, and use the loop of
-\cref{sec:backbone} with the same hyperparameters (\cref{app:hparams}).
+For each environment, all online methods start from the same offline checkpoint, re-initialise their optimisers,
+and use the loop of \cref{sec:backbone}. On Walker2d, all methods use the same learner hyperparameters and
+200k-step budget. On Ant, Q-switch uses a higher BC weight and a shorter training budget than O2O
+(\cref{app:hparams}).
 \begin{itemize}[leftmargin=*, itemsep=0pt, topsep=2pt]
-  \item \textbf{O2O TD3+BC} (no expert). It uses a weaker BC weight than Q-switch, which this baseline needed
-  to improve on the offline policy.
+  \item \textbf{O2O TD3+BC} fine-tunes the learner without expert intervention.
   \item \textbf{Q-switch} (ours), in two variants that anneal the alarm rate $\alpha$ linearly to $0.01$ from either
-  $0.10$ or $0.05$. Its BC weight is stronger than the baseline's (\cref{sec:limitations}). The expert is the
-  recovery expert of \cref{sec:expert}.
+  $0.10$ or $0.05$. Both environments use a frozen expert trained with recovery resets (\cref{sec:expert}).
 \end{itemize}
 
 \textbf{Evaluation.}
@@ -42,9 +42,8 @@ including those that occur while the expert is in control. The target return is 
   \centering
   \includegraphics[width=\linewidth]{figures/ant_main.png}\\[-0.2em]
   {\small (a) Ant}\\[0.3em]
-  \includegraphics[width=\linewidth]{figures/walker_main_from_poster.jpg}\\[-0.2em]
+  \includegraphics[width=\linewidth]{figures/walker_main.png}\\[-0.2em]
   {\small (b) Walker2d}
-  % TODO(walker): replace the poster raster with the plot regenerated from results/ once the runs are promoted.
   \caption{O2O baseline (orange) vs.\ Q-switch with $\alpha = 0.10 \to 0.01$ (blue) and $\alpha = 0.05 \to 0.01$ (green), 5 seeds,
   mean $\pm$ 1 std. Left: evaluation return vs.\ environment steps. Middle: evaluation return vs.\ cumulative online
   terminations, our main cost axis. Right: cumulative online terminations vs.\ environment steps.}
@@ -63,17 +62,17 @@ including those that occur while the expert is in control. The target return is 
     \cmidrule(lr){3-4}
     & & $\alpha = 0.10 \to 0.01$ & $\alpha = 0.05 \to 0.01$ & (no expert)  \\
     \midrule
-    \multirow{5}{*}{Ant}
+    \multirow{4}{*}{Ant}
     & Seeds reaching 4000   & 5/5                  & 4/5                  & 5/5                  \\
     & Alarms                & $1979 \pm 1100$      & $1949 \pm 323$       & 0                    \\
     & Env steps             & $68\text{k} \pm 35\text{k}$ & $110\text{k} \pm 17\text{k}$ & $148\text{k} \pm 30\text{k}$  \\
     & Online terminations   & $\mathbf{57 \pm 24}$ & $92 \pm 13$          & $235 \pm 44$         \\
     \midrule
-    \multirow{5}{*}{Walker2d}
+    \multirow{4}{*}{Walker2d}
     & Seeds reaching 4000   & 5/5                  & 5/5                  & 5/5                  \\
-    & Alarms                & $1184 \pm 267$       & $939 \pm 200$        & 0                    \\
-    & Env steps             & $60\text{k} \pm 13\text{k}$ & $68\text{k} \pm 16\text{k}$ & $68\text{k} \pm 16\text{k}$  \\
-    & Online terminations   & $\mathbf{96 \pm 14}$ & $151 \pm 17$         & $139 \pm 23$         \\
+    & Alarms                & $1391 \pm 226$       & $735 \pm 316$        & 0                    \\
+    & Env steps             & $76\text{k} \pm 8\text{k}$ & $60\text{k} \pm 18\text{k}$ & $68\text{k} \pm 16\text{k}$  \\
+    & Online terminations   & $\mathbf{86 \pm 12}$ & $118 \pm 52$         & $139 \pm 23$         \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -87,10 +86,11 @@ $4310 \pm 297$ at 160k steps, baseline $4313 \pm 159$ at 200k), so the intervent
 gap in terminations persists throughout training: at an equal 160k steps, the baseline has incurred $244 \pm 17$
 terminations and Q-switch $119 \pm 13$ (\cref{fig:main}a, right).
 
-On \textbf{Walker2d}, Q-switch with $\alpha = 0.10 \to 0.01$ reaches 4000 with $96 \pm 14$ terminations
-vs.\ $139 \pm 23$ for the baseline (31\% fewer), and goes on to a higher return ($\sim$5200 vs.\ $\sim$4100 at
-200k steps). With $\alpha = 0.05 \to 0.01$, however, it gives no gain ($151 \pm 17$). Its cumulative terminations track the baseline from the start (\cref{fig:main}b, right). We suspect that the lower
-early alarm rate catches too few of the many falls early in Walker2d fine-tuning, but we have not verified this.
+On \textbf{Walker2d}, Q-switch with $\alpha = 0.10 \to 0.01$ reaches 4000 with $86 \pm 12$ terminations,
+38\% fewer than O2O ($139 \pm 23$). At 200k steps, it achieves a learner-only return of $5034 \pm 608$
+with $118 \pm 19$ terminations, compared with $4089 \pm 1528$ return and $247 \pm 30$ terminations for O2O.
+With $\alpha = 0.05 \to 0.01$, Q-switch reaches 4000 with $118 \pm 52$ terminations and finishes with
+$4051 \pm 1157$ return and $188 \pm 35$ terminations.
 
 \subsection{Analysis}
 \label{sec:analysis}
@@ -98,14 +98,15 @@ early alarm rate catches too few of the many falls early in Walker2d fine-tuning
 \textbf{Terminations are saved early.}
 In the O2O baseline on Ant, terminations accumulate fastest at the start, when the policy is weakest:
 $61 \pm 6$ in the first 25k steps. Q-switch halves this to $33 \pm 4$ ($\alpha = 0.10$) and $37 \pm 4$ ($\alpha = 0.05$).
-Only 10--14 of these occur before the window is full and alarms can fire. The rest are mostly falls that the
-alarm caught too late for the expert to recover (\cref{sec:limitations}). After 25k steps, the cumulative-termination
+Only 10--14 of these occur before the window is full and alarms can fire. Later terminations include falls during
+expert control (\cref{sec:limitations}). After 25k steps, the cumulative-termination
 curves grow at about half the baseline's slope. This is the phase that the annealed
 $\alpha(t)$ targets.
 
 \textbf{Initial alarm rate.}
-Both schedules end at $\alpha = 0.01$ and differ only in how much help they give early. On both tasks, the higher
-initial rate is better: on Ant it reaches 4000 in all 5 seeds (vs.\ 4/5) with 38\% fewer terminations, and on
-Walker2d only the higher rate beats the baseline. Total expert usage to reach 4000 on Ant is similar for the two schedules
-($\sim$29k vs.\ $\sim$28k steps), so \emph{when} the expert helps matters more than \emph{how much}.
+Both schedules reach $\alpha = 0.01$ at 160k steps. The higher initial rate reaches 4000 with fewer
+terminations on both tasks. On Ant all five seeds reach the target at the higher rate, compared with four
+at the lower rate. On Walker2d the lower rate reaches the target in fewer environment steps on average
+(60k vs.\ 76k), while the higher rate incurs fewer terminations (86 vs.\ 118). The schedules differ in both
+the timing and amount of expert help, which motivates a comparison at matched expert usage.
 

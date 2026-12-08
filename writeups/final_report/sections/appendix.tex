@@ -1,14 +1,21 @@
+\clearpage
 \section{Hyperparameters}
 \label{app:hparams}
 
-\Cref{tab:hparams} lists all hyperparameters. All networks are MLPs with two hidden layers of 256 units. TD3
+\Cref{tab:hparams} lists the training and intervention settings. All networks are MLPs with two hidden layers of 256 units. TD3
 settings shared by all stages: discount $\gamma = 0.99$, target update rate $0.005$, target policy noise $0.2$
 (clipped at $0.5$), and actor updates every 2 critic updates. Batch size is 256 throughout. Everything runs on CPU.
 
-\begin{table}[h]
+\paragraph{Expert checkpoints.}
+Both environments use seed-2 O2O policies followed by the recovery fine-tuning listed below.
+For Ant, we initialise the expert from the seed-2 O2O baseline run. For Walker2d, we initialise it from
+a separate O2O run trained from the same offline checkpoint as the learners, for 200k environment steps
+at a learning rate of $10^{-4}$ with $\beta=2.0 \to 1.0$ over 200k steps.
+
+\begin{table}[ht]
   \caption{Hyperparameters. $c$ is the TD3+BC normalisation constant of \cref{eq:td3bc}, and $\beta$ the BC weight
   (annealed linearly over the given number of environment steps, starting after the critic warm-up).
-  \textcolor{red}{TODO} marks Walker2d values to be confirmed from the 5-seed runs.}
+  The alarm-rate schedule starts at the beginning of online training.}
   \label{tab:hparams}
   \centering
   \small
@@ -23,8 +30,8 @@ settings shared by all stages: discount $\gamma = 0.99$, target update rate $0.0
       & $c$ & 4 & 4 \\
       & BC weight $\beta$ & 1 & 1 \\
     \midrule
-    Online (all)
-      & learning rate & $10^{-4}$ & $10^{-5}$ \textcolor{red}{TODO} \\
+    Online learner
+      & learning rate & $10^{-4}$ & $3 \cdot 10^{-5}$ \\
       & $c$ & 1 & 1 \\
       & critic-only warm-up & 5k steps & 5k steps \\
       & exploration noise std & 0.1 & 0.1 \\
@@ -34,22 +41,23 @@ settings shared by all stages: discount $\gamma = 0.99$, target update rate $0.0
     \midrule
     O2O TD3+BC
       & env steps & 200k & 200k \\
-      & $\beta$ schedule & $0.5 \to 0.3$, 200k & $2.0 \to 1.0$, 200k \textcolor{red}{TODO} \\
+      & $\beta$ schedule & $0.5 \to 0.3$, 200k & $2.0 \to 1.0$, 200k \\
     \midrule
     Q-switch
-      & env steps & 160k & \textcolor{red}{TODO} \\
-      & $\beta$ schedule & $1.0 \to 0.7$, 160k & \textcolor{red}{TODO} \\
-      & alarm rate $\alpha$ & $\{0.10, 0.05\} \to 0.01$, 160k & \textcolor{red}{TODO} \\
-      & window $E$ / samples $H$ & 10 / 100 & \textcolor{red}{TODO} \\
-      & burn-in $m$ & 15 & \textcolor{red}{TODO} \\
-      & takeover length $k$ & 15 & \textcolor{red}{TODO} \\
+      & env steps & 160k & 200k \\
+      & $\beta$ schedule & $1.0 \to 0.7$, 160k & $2.0 \to 1.0$, 200k \\
+      & alarm rate $\alpha$ & $\{0.10, 0.05\} \to 0.01$, 160k & $\{0.10, 0.05\} \to 0.01$, 160k \\
+      & window $E$ / samples $H$ & 10 / 100 & 10 / 100 \\
+      & burn-in $m$ & 15 & 15 \\
+      & takeover length $k$ & 15 & 15 \\
     \midrule
-    Expert
-      & initialisation & O2O policy (seed 2) & \textcolor{red}{TODO} \\
-      & env steps & 200k & \textcolor{red}{TODO} \\
-      & $\beta$ & 0.3 (constant) & \textcolor{red}{TODO} \\
-      & recovery-start prob. & 0.5 & \textcolor{red}{TODO} \\
-      & recovery states & 5--50 steps pre-fall & \textcolor{red}{TODO} \\
+    Expert recovery
+      & initialisation & O2O policy (seed 2) & O2O policy (seed 2) \\
+      & learning rate & $10^{-4}$ & $10^{-4}$ \\
+      & env steps & 200k & 200k \\
+      & $\beta$ & 0.3 (constant) & 1.0 (constant) \\
+      & recovery-start prob. & 0.5 & 0.5 \\
+      & recovery states & 5--50 steps pre-fall & 5--50 steps pre-fall \\
     \bottomrule
   \end{tabular}
 \end{table}

@@ -4,14 +4,14 @@ algo:
   hidden:
   - 256
   - 256
-  lr: 1.0e-05
+  lr: 3.0e-05
   noise_clip: 0.5
   policy_delay: 2
   policy_noise: 0.2
   tau: 0.005
 algo_overrides:
   alpha: 1.0
-  lr: 1.0e-05
+  lr: 3.0e-05
 dataset: mujoco/walker2d/medium-v0
 device: cpu
 init_from: results/td3bc_walker2d_medium_low_seed2

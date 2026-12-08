@@ -1,0 +1,7 @@
+{
+  "steps": 200000,
+  "n_terminations": 273,
+  "n_episodes": 377,
+  "best_return": 5009.797224281324,
+  "best_step": 80000
+}
