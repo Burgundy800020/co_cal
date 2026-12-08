@@ -21,7 +21,7 @@ Sources: `writeups/project_poster.pdf` (text cache: `writeups/project_poster.txt
 | 2 Related work | 0.5 |
 | 3 Problem setup | 0.4 (written) |
 | 4 Method (+ Algorithm 1) | 1.9 (written; budget was 1.5) |
-| 5 Experiments (+ Fig. 2, Table 1, small Fig. 3) | 1.9 |
+| 5 Experiments (+ Fig. 2, Table 1) | 2.0 (written; Walker2d TODOs) |
 | 6 Limitations and future work | 0.6 (written, ~530 words) |
 | 7 Conclusion | 0.15 |
 | References (~15 entries) | 0.6 |
